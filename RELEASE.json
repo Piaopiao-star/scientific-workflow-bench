@@ -1,14 +1,29 @@
 {
-  "version": "v0.1.0",
+  "version": "v0.1.1",
   "date": "2026-12-02",
   "skill": "scientific-workflow-bench",
-  "skill_files": 40,
-  "zip_sha256": "d2ba908859e99f5f81ca43806bbaf527e47b1c03816d9c99642eb40d276a0869",
+  "skill_files": 43,
+  "zip_sha256": "6ce3f4cd582a783caf4751cfe42cff259a193161828bec0dec21e28babcb69ce",
+  "added_reference": {
+    "source_name": "空间组学与组织计算生物学题目设计草案.md",
+    "declared_version": "v0.2",
+    "captured_date": "2026-12-02",
+    "tasks": 25,
+    "source_sha256": "15a0357ba4742804291dd399f8fc88dc3703f283c172308d5b1e588756cbe31f",
+    "copy_sha256": "d62ceb4927d6959c64e339f4d48ed52c17a86a1415c1dbf6428e3d4e81574fe0"
+  },
   "verification": {
+    "reference_body_preserved": true,
+    "source_unchanged": true,
+    "local_links_checked": true,
+    "zip_content_matches_manifest": true,
+    "quick_validate_exit_code": 0,
     "regression_tests_passed": 106,
     "independent_targeted_checks_passed": 4,
+    "regression_tests_run_this_release": false,
+    "regression_basis": "Inherited v0.1.0 code results; scripts and templates unchanged. This release checks reference integration.",
     "new_model_panel_performed": false,
     "scientific_validity_established_by_packaging": false
   },
-  "scope": "First GitHub packaging release of the skill. Scientific benchmark and strong-model discrimination results require task-specific evidence."
+  "scope": "Adds a portable spatial-omics draft snapshot and authoring guide; inherited implementation notes are not independently revalidated."
 }

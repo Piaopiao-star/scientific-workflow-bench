@@ -13,7 +13,7 @@ description: Generate executable workflow benchmarks from any natural-science qu
 2. 读 [详细 pipeline](references/pipeline.md)，从最早未完成且前置满足的阶段继续；已有草案先核对证据和可行性，不重写已确认目标。
 3. 读[从研究生成领域说明](references/domain-adaptation.md)。由本题论文、数据与研究目标确定对象、单位、输入层级、判据和限制，写入 `domain-profile.json`。这是研究产物，不是领域注册表。
 4. 以[原题能力锚](references/difficulty-anchors.md)对照输入粒度、证据依赖、歧义、混杂、不可辨识性和自由决策，填 `authoring/difficulty.md`。用户要求普通教学题时可改目标；不能用原题的旧低分替代强模型难度证据。
-5. 只有能帮助当前调查时才读已有示例：[基因组](references/domains/genomics.md)、[蛋白质组](references/domains/proteomics.md)、[单细胞](references/domains/single-cell.md)、[材料拉伸](references/domains/materials-tensile.md)。它们不是支持领域清单，引用的对象与参数都须对本题重新核验。
+5. 需要完整草案示范时，先读[空间组学草案导读](references/spatial-draft-guide.md)，再按相关条目读取所附20类单步题与5类流程题全文。供出题/审稿agent学习结构、证据与难度设计；原文含未复核的后续实施备注，不作新题答案或验收证明。只有能帮助当前调查时才读其他示例：[基因组](references/domains/genomics.md)、[蛋白质组](references/domains/proteomics.md)、[单细胞](references/domains/single-cell.md)、[材料拉伸](references/domains/materials-tensile.md)。它们不是支持领域清单，引用的对象与参数都须对本题重新核验。
 6. 新项目可用标准库脚本；`<SKILL_DIR>` 是本文件所在目录，路径含空格时加引号：
 
 ```bash

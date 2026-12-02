@@ -19,6 +19,7 @@
 - [详细 pipeline](scientific-workflow-bench/references/pipeline.md)：从调查到实现、验收与归档。
 - [领域说明生成](scientific-workflow-bench/references/domain-adaptation.md)：任意自然科学问题的调查与适配。
 - [原题能力锚](scientific-workflow-bench/references/difficulty-anchors.md)：证据链、歧义、混杂、不可辨识性与选路。
+- [空间组学完整草案导读](scientific-workflow-bench/references/spatial-draft-guide.md)与[全文](scientific-workflow-bench/references/examples/spatial-omics-draft.md)：20类单步题＋5类流程题，供出题agent/model参考；包含来源与状态限定。
 - [强模型标定](scientific-workflow-bench/references/strong-model-calibration.md)：共同预算、科研主终点、开发面板与独立确认。
 - [项目契约](scientific-workflow-bench/references/contract.md)和[难度审计契约](scientific-workflow-bench/references/difficulty-contract.md)。
 - [模板](scientific-workflow-bench/assets/templates/)与[标准库脚本](scientific-workflow-bench/scripts/)。
@@ -38,7 +39,7 @@ Python 脚本使用标准库，已在 Python 3.9.6 上验证。科学题目的�
 
 ## 验证范围
 
-本次发布的 skill 共 40 个文件，106 项回归测试通过，独立审计定向检查 4/4 符合预期。可自行执行：
+当前skill共43个文件。本轮仅增加参考文稿与使用说明，检查原稿保留、可移植性、链接及打包哈希；脚本和模板未改。代码此前已有106项回归测试及独立定向检查4/4通过，本轮未重复运行。可自行执行：
 
 ```bash
 python3 -m unittest discover -s scientific-workflow-bench/scripts/tests -v
@@ -56,7 +57,7 @@ Release 附件包含 ZIP、[SHA256SUMS](SHA256SUMS) 和[逐文件清单](skill-f
 shasum -a 256 -c SHA256SUMS
 ```
 
-首次 GitHub 发布版本为 `v0.1.0`，表示此 skill 的打包版本；与示例科学题包的版本分别管理。发布摘要见 [RELEASE.json](RELEASE.json)。
+当前GitHub发布版本为`v0.1.1`，新增空间组学草案参考。skill打包版本与示例科学题包版本分别管理，旧`v0.1.0`保留。发布摘要见 [RELEASE.json](RELEASE.json)。
 
 ## 方法来源
 

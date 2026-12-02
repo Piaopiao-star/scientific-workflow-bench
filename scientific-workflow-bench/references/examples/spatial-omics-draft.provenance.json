@@ -1,0 +1,413 @@
+{
+  "schema_version": "1.0",
+  "artifact_kind": "imported_historical_design_draft_reference",
+  "source_basename": "空间组学与组织计算生物学题目设计草案.md",
+  "source_thread_title": "拟定空间组学题目草案",
+  "source_thread_role": "Used only to locate the source; no transcript or internal thread identifier is bundled.",
+  "declared_version": "v0.2",
+  "declared_date": "2026-12-01",
+  "declared_revision_note": "训练／验证数据核查修订",
+  "captured_date": "2026-12-02",
+  "captured_timezone": "Asia/Shanghai",
+  "snapshot_scope": "Snapshot of the current on-disk v0.2 draft on 2026-12-02, including later implementation-status notes; not a reconstruction of the originating conversation end state.",
+  "source_evolution_note": "The current source contains later ST01/ST02/ST04 and ST05-ST10 implementation/acceptance notes, including ST07/ST08 v0.2.0 revisions. These are retained verbatim except for local-link and execution-host-label portability conversions. Their chronology, linked evidence, and current status were not independently revalidated during this import.",
+  "source_sha256": "15a0357ba4742804291dd399f8fc88dc3703f283c172308d5b1e588756cbe31f",
+  "source_byte_count": 73269,
+  "source_unchanged_after_import": true,
+  "copy_basename": "spatial-omics-draft.md",
+  "copy_sha256": "d62ceb4927d6959c64e339f4d48ed52c17a86a1415c1dbf6428e3d4e81574fe0",
+  "copy_byte_count": 77053,
+  "imported_body_sha256": "9742fbe74a695894f36ecdba56cd1557a8eddd1f7265e1cbedf398e2bac3fe8f",
+  "original_task_ids": [
+    "ST01",
+    "ST02",
+    "ST03",
+    "ST04",
+    "ST05",
+    "ST06",
+    "ST07",
+    "ST08",
+    "ST09",
+    "ST10",
+    "ST11",
+    "ST12",
+    "ST13",
+    "ST14",
+    "ST15",
+    "ST16",
+    "ST17",
+    "ST18",
+    "ST19",
+    "ST20",
+    "WF01",
+    "WF02",
+    "WF03",
+    "WF04",
+    "WF05"
+  ],
+  "portable_transformations": [
+    "Prepend an import notice identifying the snapshot, historical-reference scope, missing linked artifacts, and limits of inherited instructions and evidence.",
+    "Replace each local Markdown link with its original label plus a non-clickable project-relative source description, explicitly stating that the artifact is not bundled and must be reinvestigated.",
+    "For originally absolute local links, retain only the ScienceHarbor project name and within-project path; for originally relative links, identify the Galaxy空间组 project and original within-project path. Do not serialize machine-specific path prefixes or usernames.",
+    "Replace the source execution-host alias with the generic label 原记录的执行环境; retain operating system, CPU, runtime, memory, scores, and limitations unchanged. The original alias is intentionally not bundled."
+  ],
+  "preservation": {
+    "task_count": 25,
+    "table_count": 10,
+    "table_row_count_including_headers_and_separators": 102,
+    "task_field_occurrences": 178,
+    "task_field_labels_preserved": true,
+    "table_column_structure_preserved": true,
+    "scoring_design_and_todos_preserved": true,
+    "historical_implementation_status_notes_preserved": true,
+    "external_markdown_link_occurrences_preserved": 39,
+    "scientific_body_preserved_except_recorded_portability_replacements": true
+  },
+  "import_check_scope": {
+    "checked": [
+      "source and copy hashes",
+      "exact body transformation",
+      "task IDs and field labels",
+      "table row and column structure",
+      "external URL preservation",
+      "no remaining local Markdown links",
+      "no machine username or absolute home path",
+      "execution-host alias replaced without changing scientific metrics"
+    ],
+    "not_performed": [
+      "downstream task-package inspection",
+      "historical source-availability verification",
+      "external paper or dataset URL verification",
+      "scientific execution or acceptance",
+      "strong-model calibration",
+      "full skill test suite"
+    ],
+    "bundled_artifacts": [
+      "spatial-omics-draft.md",
+      "spatial-omics-draft.provenance.json"
+    ],
+    "not_bundled": [
+      "original audits",
+      "original single-cell references and authoring guide",
+      "task packages and acceptance records",
+      "conversation transcript",
+      "real answers",
+      "datasets"
+    ]
+  },
+  "local_link_conversions": [
+    {
+      "occurrence": 1,
+      "source_line": 9,
+      "label": "数据配对审计",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/data_audit/2026-12-01/README.md",
+      "replacement": "数据配对审计（原本地来源：`Galaxy空间组/data_audit/2026-12-01/README.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 2,
+      "source_line": 11,
+      "label": "单细胞单步题与流程题设计草案",
+      "original_target_kind": "absolute_local_path",
+      "source_rel": "ScienceHarbor/galaxy_tasks/research/scrna-task-suite-v0.1-20261110/README.md",
+      "replacement": "单细胞单步题与流程题设计草案（原本地来源：`ScienceHarbor/galaxy_tasks/research/scrna-task-suite-v0.1-20261110/README.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 3,
+      "source_line": 11,
+      "label": "现行出题指南",
+      "original_target_kind": "absolute_local_path",
+      "source_rel": "ScienceHarbor/docs/WORKFLOW_TASK_AUTHORING.md",
+      "replacement": "现行出题指南（原本地来源：`ScienceHarbor/docs/WORKFLOW_TASK_AUTHORING.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 4,
+      "source_line": 52,
+      "label": "详细审计",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/data_audit/2026-12-01/msi/README.md",
+      "replacement": "详细审计（原本地来源：`Galaxy空间组/data_audit/2026-12-01/msi/README.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 5,
+      "source_line": 53,
+      "label": "详细审计",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/data_audit/2026-12-01/multi/AUDIT.md",
+      "replacement": "详细审计（原本地来源：`Galaxy空间组/data_audit/2026-12-01/multi/AUDIT.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 6,
+      "source_line": 54,
+      "label": "三维审计",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/data_audit/2026-12-01/three_d/README.md",
+      "replacement": "三维审计（原本地来源：`Galaxy空间组/data_audit/2026-12-01/three_d/README.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 7,
+      "source_line": 133,
+      "label": "ST01 入口",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST01/README.md",
+      "replacement": "ST01 入口（原本地来源：`Galaxy空间组/ST01/README.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 8,
+      "source_line": 133,
+      "label": "运行评分验收",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST01/validation/ACCEPTANCE.md",
+      "replacement": "运行评分验收（原本地来源：`Galaxy空间组/ST01/validation/ACCEPTANCE.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 9,
+      "source_line": 144,
+      "label": "ST02 入口",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST02/README.md",
+      "replacement": "ST02 入口（原本地来源：`Galaxy空间组/ST02/README.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 10,
+      "source_line": 144,
+      "label": "运行评分验收",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST02/validation/ACCEPTANCE.md",
+      "replacement": "运行评分验收（原本地来源：`Galaxy空间组/ST02/validation/ACCEPTANCE.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 11,
+      "source_line": 165,
+      "label": "ST04入口",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST04/README.md",
+      "replacement": "ST04入口（原本地来源：`Galaxy空间组/ST04/README.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 12,
+      "source_line": 165,
+      "label": "运行评分验收",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST04/validation/ACCEPTANCE.md",
+      "replacement": "运行评分验收（原本地来源：`Galaxy空间组/ST04/validation/ACCEPTANCE.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 13,
+      "source_line": 169,
+      "label": "可运行题包 v0.1.0",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST05/README.md",
+      "replacement": "可运行题包 v0.1.0（原本地来源：`Galaxy空间组/ST05/README.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 14,
+      "source_line": 169,
+      "label": "实际运行与评分验收",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST05/validation/ACCEPTANCE.md",
+      "replacement": "实际运行与评分验收（原本地来源：`Galaxy空间组/ST05/validation/ACCEPTANCE.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 15,
+      "source_line": 181,
+      "label": "可运行题包 v0.1.0",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST06/README.md",
+      "replacement": "可运行题包 v0.1.0（原本地来源：`Galaxy空间组/ST06/README.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 16,
+      "source_line": 181,
+      "label": "实际运行与评分验收",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST06/validation/ACCEPTANCE.md",
+      "replacement": "实际运行与评分验收（原本地来源：`Galaxy空间组/ST06/validation/ACCEPTANCE.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 17,
+      "source_line": 193,
+      "label": "可运行题包 v0.2.0",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST07/README.md",
+      "replacement": "可运行题包 v0.2.0（原本地来源：`Galaxy空间组/ST07/README.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 18,
+      "source_line": 193,
+      "label": "实际运行与评分验收",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST07/validation/ACCEPTANCE.md",
+      "replacement": "实际运行与评分验收（原本地来源：`Galaxy空间组/ST07/validation/ACCEPTANCE.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 19,
+      "source_line": 193,
+      "label": "扣分归因及修复报告",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST07_ST08_revision/validation/RESULTS.md",
+      "replacement": "扣分归因及修复报告（原本地来源：`Galaxy空间组/ST07_ST08_revision/validation/RESULTS.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 20,
+      "source_line": 205,
+      "label": "可运行题包 v0.2.0",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST08/README.md",
+      "replacement": "可运行题包 v0.2.0（原本地来源：`Galaxy空间组/ST08/README.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 21,
+      "source_line": 205,
+      "label": "实际运行与评分验收",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST08/validation/ACCEPTANCE.md",
+      "replacement": "实际运行与评分验收（原本地来源：`Galaxy空间组/ST08/validation/ACCEPTANCE.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 22,
+      "source_line": 205,
+      "label": "扣分归因及修复报告",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST07_ST08_revision/validation/RESULTS.md",
+      "replacement": "扣分归因及修复报告（原本地来源：`Galaxy空间组/ST07_ST08_revision/validation/RESULTS.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 23,
+      "source_line": 217,
+      "label": "可运行题包 v0.1.0",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST09/README.md",
+      "replacement": "可运行题包 v0.1.0（原本地来源：`Galaxy空间组/ST09/README.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 24,
+      "source_line": 217,
+      "label": "实际运行与评分验收",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST09/validation/ACCEPTANCE.md",
+      "replacement": "实际运行与评分验收（原本地来源：`Galaxy空间组/ST09/validation/ACCEPTANCE.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 25,
+      "source_line": 229,
+      "label": "可运行题包 v0.1.0",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST10/README.md",
+      "replacement": "可运行题包 v0.1.0（原本地来源：`Galaxy空间组/ST10/README.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 26,
+      "source_line": 229,
+      "label": "实际运行与评分验收",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST10/validation/ACCEPTANCE.md",
+      "replacement": "实际运行与评分验收（原本地来源：`Galaxy空间组/ST10/validation/ACCEPTANCE.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 27,
+      "source_line": 239,
+      "label": "六题验收汇总",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/ST05_ST10/validation/RESULTS.md",
+      "replacement": "六题验收汇总（原本地来源：`Galaxy空间组/ST05_ST10/validation/RESULTS.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 28,
+      "source_line": 407,
+      "label": "单细胞评分接口修订",
+      "original_target_kind": "absolute_local_path",
+      "source_rel": "ScienceHarbor/galaxy_tasks/single-cell-rna-seq/SCORING_INTERFACE_0.2.0.md",
+      "replacement": "单细胞评分接口修订（原本地来源：`ScienceHarbor/galaxy_tasks/single-cell-rna-seq/SCORING_INTERFACE_0.2.0.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 29,
+      "source_line": 456,
+      "label": "预算及数据审计",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/data_audit/2026-12-01/README.md",
+      "replacement": "预算及数据审计（原本地来源：`Galaxy空间组/data_audit/2026-12-01/README.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    },
+    {
+      "occurrence": 30,
+      "source_line": 496,
+      "label": "本轮审计目录",
+      "original_target_kind": "relative_local_path",
+      "source_rel": "Galaxy空间组/data_audit/2026-12-01/README.md",
+      "replacement": "本轮审计目录（原本地来源：`Galaxy空间组/data_audit/2026-12-01/README.md`；未随附，需重新调查）",
+      "bundled": false,
+      "availability_rechecked": false
+    }
+  ],
+  "environment_label_conversion": {
+    "original_token_kind": "execution_host_alias",
+    "replacement": "原记录的执行环境",
+    "occurrences": 5,
+    "source_lines": [
+      132,
+      143,
+      144,
+      164,
+      165
+    ],
+    "scientific_metrics_changed": false
+  }
+}
