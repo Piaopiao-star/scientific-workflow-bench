@@ -1,4 +1,4 @@
 interface:
   display_name: "科学流程题自动生成"
-  short_description: "主agent调研与派工，子agent逐题实现评分和验收，并单独核验强模型区分度"
-  default_prompt: "使用 $scientific-workflow-bench，由主agent调研、设计总体草案和决定任务，每个子agent负责一道题的细化、实现、评分与实跑验收，再交回主agent复核。"
+  short_description: "主agent先设计完整长流程题，再拆短流程题，逐题派工实现评分验收并核验强模型区分度"
+  default_prompt: "使用 $scientific-workflow-bench，先调研并设计一道完整长流程题，再从其中拆出若干短流程题，由主agent统筹决策、子agent逐题实现与实跑验收。"

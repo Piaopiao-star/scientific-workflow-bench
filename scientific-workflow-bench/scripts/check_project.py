@@ -135,6 +135,23 @@ def _check_project(project: Path | str, level: str = "draft") -> dict:
     for field in ("task_id", "version", "scientific_field"):
         if not nonempty(task.get(field)):
             checker.error("field", f"{field} must be nonempty", "task.json")
+    if "task_kind" not in task:
+        checker.warning("legacy_task_kind", "legacy task has no explicit workflow kind; not automatically classified", "task.json")
+        if task.get("parent_workflow") is not None:
+            checker.error("task_kind", "parent_workflow requires explicit short_workflow kind", "task.json")
+    elif task.get("task_kind") not in ("long_workflow", "short_workflow"):
+        checker.error("task_kind", "task_kind must be long_workflow or short_workflow", "task.json")
+    elif task["task_kind"] == "long_workflow":
+        if task.get("parent_workflow") is not None:
+            checker.error("parent_workflow", "long_workflow must not have a parent_workflow", "task.json")
+    else:
+        parent = task.get("parent_workflow")
+        if (not isinstance(parent, dict) or not nonempty(parent.get("task_id"))
+                or not nonempty(parent.get("version"))
+                or not isinstance(parent.get("task_json_sha256"), str)
+                or not HASH.fullmatch(parent["task_json_sha256"])
+                or parent["task_id"] == task.get("task_id")):
+            checker.error("parent_workflow", "short_workflow requires a distinct parent id, version and task.json SHA-256", "task.json")
     if task.get("stage") not in ("draft", "built", "computationally_verified"):
         checker.error("stage", "unknown task stage", "task.json")
     if config.get("mode") not in ("full", "draft", "build", "validate", "resume"):

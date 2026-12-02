@@ -2,9 +2,9 @@
 
 将任意自然科学问题转成可执行、可评分、可复核的科学流程题，并以真实试解评估强模型之间的科研能力差异。
 
-**科学问题 → 论文与数据调查 → 本题领域说明 → concept / recipe → 题目、参考与评分 → 实跑验收 → 模型比较与独立确认。**
+**科学问题 → 论文与数据调查 → 完整长流程题 → 拆出若干短流程题 → 各题实现、评分与实跑验收 → 模型比较与独立确认。**
 
-默认由主agent做调研、总体草案、任务发配和关键决策；每个子agent负责一道题，完成详细设计、参考解、评分器、真实运行及交付验证，再交回主agent核验。先完成首题闭环，随后按依赖与共享资源推进其余题目；一题内包含训练和独立来源验证。用户指定远程大数据环境时，该约束传递到每张派工单。
+默认由主agent调研并先设计一道完整长流程题，再从其中的科学子流程拆出短题，维护父子图、版本和检查点。每个子agent负责一个长题或短题，完成详细设计、参考解、评分器、真实运行及交付验证，再交回主agent核验。长题保持独立端到端验收，短题分别从核验后的上游检查点或声明原始入口作答；每题都有训练和独立来源验证。用户指定远程大数据环境时，该约束传递到每张派工单。
 
 ## 安装与使用
 
@@ -12,12 +12,14 @@
 
 调用示例：
 
-> 使用 $scientific-workflow-bench，由主agent调研论文和真实数据、设计总体草案、分配任务并作关键决策；每个子agent负责一道题，完成参考解、评分器和实跑验收，交回主agent核验。保留合理多解，单独报告强模型区分度证据；大数据遵守指定执行环境。
+> 使用 $scientific-workflow-bench，先调研论文和真实数据并设计一道完整长流程题，再从中拆出若干短流程题。主agent决定拆分、检查点和评分边界，每个子agent负责一个长题或短题的实现与实跑验收。长短题分开评分，保留合理多解，单独报告强模型区分度；大数据在指定环境处理。
 
 不需要预先选择学科配置。agent 根据本题论文和数据生成领域说明；基因组、蛋白质组、单细胞和材料文件是可选历史示例。
 
 ## 内容
 
+- [长题先行与短题拆分](scientific-workflow-bench/references/long-first-decomposition.md)：完整长题先生成，再形成可独立作答的短题及父子映射。
+- [题组机器契约](scientific-workflow-bench/references/workflow-family-contract.md)与[题组模板](scientific-workflow-bench/assets/orchestration/workflow-family.json)：版本、图、检查点和暴露记录核验。
 - [详细 pipeline](scientific-workflow-bench/references/pipeline.md)：从调查到实现、验收与归档。
 - [主控与逐题交接](scientific-workflow-bench/references/orchestration.md)、[四份派工模板](scientific-workflow-bench/assets/orchestration/)与[ST01交付案例](scientific-workflow-bench/references/examples/st01-task-delivery.md)：主agent统筹，一题一个负责子agent。
 - [领域说明生成](scientific-workflow-bench/references/domain-adaptation.md)：任意自然科学问题的调查与适配。
@@ -38,11 +40,20 @@ python3 scientific-workflow-bench/scripts/check_project.py ./my-task --level dra
 python3 scientific-workflow-bench/scripts/check_difficulty.py --project ./my-task --level design
 ```
 
+新项目默认 `long_workflow`。父设计完成后，短题初始化使用 `--task-kind short_workflow --parent-task /path/to/parent/task.json`，随后填写科学操作映射和输入边界。主控填写题组清单后检查：
+
+```bash
+python3 scientific-workflow-bench/scripts/check_family.py /path/to/campaign --level design
+python3 scientific-workflow-bench/scripts/check_family.py /path/to/campaign --level build
+```
+
+以上路径为示意；检查器不生成科学答案。题组检查与逐题 draft/build/release、难度检查分别执行。旧项目保持兼容，但不会按旧编号自动补题型或追认父子关系。
+
 Python 脚本使用标准库，已在 Python 3.9.6 上验证。科学题目的具体软件和数据依赖由各题单独定义。
 
 ## 验证范围
 
-当前skill共49个文件。本轮增加主控/单题owner规程、四份交接模板和ST01交付模式；脚本与现有项目模板未改。代码此前已有106项回归测试及独立定向检查4/4通过，本轮检查组织规程、交接试用、内部链接和发布包，不重复科学运行或模型标定。可自行执行：
+本轮新增长短题类型与父版本绑定、题组检查器、拆分模板和29项新测试；全部135项回归、3项CLI正反控制及8项独立合成记录探针通过。题组检查验证记录与文件，不能证明科学运行、检查点质量或模型区分度。具体验证范围与结果见 [RELEASE.json](RELEASE.json)。可自行执行：
 
 ```bash
 python3 -m unittest discover -s scientific-workflow-bench/scripts/tests -v
@@ -60,7 +71,7 @@ Release 附件包含 ZIP、[SHA256SUMS](SHA256SUMS) 和[逐文件清单](skill-f
 shasum -a 256 -c SHA256SUMS
 ```
 
-当前GitHub发布版本为`v0.2.0`，采用主agent统筹、单题子agent完整交付的工作方式。skill打包版本与示例科学题包版本分别管理，旧发布保留。发布摘要见 [RELEASE.json](RELEASE.json)。
+当前GitHub发布版本为`v0.3.0`，采用先完整长题、再派生短题，并由主agent统筹、单题子agent完整交付的工作方式。skill打包版本与示例科学题包版本分别管理，旧发布保留。发布摘要见 [RELEASE.json](RELEASE.json)。
 
 ## 方法来源
 

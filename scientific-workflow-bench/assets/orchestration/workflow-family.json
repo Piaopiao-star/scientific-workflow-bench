@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "family_id": "",
+  "parent": {
+    "task_id": "L01",
+    "version": "0.1.0",
+    "task_json": {"path": "tasks/L01/task.json", "sha256": null},
+    "design_record": {"path": "research/L01-long-design.md", "sha256": null},
+    "edges": [
+      {"from": "prepare", "to": "infer", "handoff": "填写实际科学交接对象及单位、身份"},
+      {"from": "infer", "to": "interpret", "handoff": "填写实际证据及解释边界"}
+    ]
+  },
+  "children": [
+    {
+      "task_id": "S01",
+      "version": "0.1.0",
+      "task_json": {"path": "tasks/S01/task.json", "sha256": null},
+      "parent_design_sha256": null,
+      "operation_map": {"local_infer": "infer"},
+      "scope_record": {"path": "control/orders/S01-r1.md", "sha256": null},
+      "inputs": [
+        {
+          "kind": "checkpoint", "from_operation_id": "prepare", "to_operation_id": "infer",
+          "split": "train", "source_ids": ["train-source"],
+          "artifact": {"path": "tasks/S01/public/input/train/checkpoint.dat", "sha256": null},
+          "generation_record": {"path": "tasks/S01/evidence/train-checkpoint.json", "sha256": null}
+        },
+        {
+          "kind": "checkpoint", "from_operation_id": "prepare", "to_operation_id": "infer",
+          "split": "validation", "source_ids": ["validation-source"],
+          "artifact": {"path": "tasks/S01/public/input/validation/checkpoint.dat", "sha256": null},
+          "generation_record": {"path": "tasks/S01/evidence/validation-checkpoint.json", "sha256": null}
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {"parent_operation_id": "prepare", "child_task_ids": [], "reason": "待主控写出不单独拆题的依据"},
+    {"parent_operation_id": "infer", "child_task_ids": ["S01"], "reason": ""},
+    {"parent_operation_id": "interpret", "child_task_ids": [], "reason": "待主控写出不单独拆题的依据"}
+  ],
+  "evaluation": {
+    "independent_case_counting": false,
+    "score_reporting": "separate",
+    "exposure_modes": ["long_only", "short_only", "short_then_long"],
+    "exposure_record": {"path": "control/family-exposure.md", "sha256": null}
+  }
+}

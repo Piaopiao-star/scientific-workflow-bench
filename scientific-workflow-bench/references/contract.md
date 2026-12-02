@@ -1,6 +1,6 @@
 # 项目契约与机器检查（schema_version = 1）
 
-一个项目目录是一种流程题及其 train / validation 两个实例。扩批时使用多个项目目录，并用领域覆盖表汇总。所有路径相对项目根；JSON 使用 UTF-8。脚本只做结构、绑定和交付检查，不计算科学分数，不执行参考解，不证明来源独立性或科学正确。
+一个项目目录是一道长流程题或派生短流程题及其 train / validation 两个实例。先有完整长题，再从其科学子流程拆短题；各题独立项目，由campaign根的workflow-family.json关联，见[题组机器契约](workflow-family-contract.md)。所有路径相对项目根；JSON 使用 UTF-8。脚本只做结构、绑定和交付检查，不计算科学分数，不执行参考解，不证明来源独立性或科学正确。
 
 ## 文件布局
 
@@ -33,6 +33,7 @@ project/
 
 ## task.json 核心字段
 
+- 新项目`task_kind: long_workflow|short_workflow`；短题`parent_workflow`绑定父task_id、version和task_json_sha256，长题该项为null。旧项目缺字段时仍可按旧契约检查，但题型/父子关系未登记，不因旧检查通过获得题组验收。
 - `task_id` 非空，`version` 非空，`scientific_field` 非空；`stage: draft|built|computationally_verified`。stage 只记录进度，检查器不会自动提升状态。
 - `sources[]`: `{id, uri, study_id, lineage_group, entity_ids:[], split:"train"|"validation"|"shared_reference", kind:"real"|"semi_synthetic"|"synthetic"|"reference", identity_verified:bool, evidence:[path]}`。独立实验案例使用不同研究和来源谱系；同一来源实体与派生物不能跨分区。shared_reference 仅用于公开工具参考库/仪器规范等非评测案例，不是共享研究样本的豁免。脚本检查标识冲突，真实身份核验需 evidence 支持。
 - `operations[]`: `{id, capability, input_type, required:bool, allowed_methods:[]}`。不强制两个分区算法/版本相同；比较能力和输入类型，另在 coverage.md 解释方法兼容性。

@@ -1,13 +1,15 @@
 ---
 name: scientific-workflow-bench
-description: Generate scientific workflow benchmarks with a lead agent owning research, suite drafts, delegation and decisions, and one task-owner agent delivering each runnable, scored, verified task. Works across natural sciences; preserves scientific decision depth and valid alternatives, with separate strong-model calibration. Not for merely solving an existing benchmark or summarizing literature.
+description: Generate a complete long scientific workflow benchmark first, then derive shorter workflow tasks from it. A lead agent owns research, parent design, decomposition, delegation and decisions; each task owner delivers one runnable, scored, verified task. Works across natural sciences with valid alternatives and separate strong-model calibration. Not for merely solving an existing benchmark or summarizing literature.
 ---
 
 # 科学流程题自动生成
 
-**任意自然科学问题 → 调研论文与数据 → 自动生成本题领域说明 → 写草案 → 实现题目和评分 → 实跑验收。** 默认以区分强模型的科研能力为设计目标，但只有真实模型比较与独立确认支持时，才称区分度已验证。主流程不要求先选学科配置，不假定某种数据、平台或模型。
+**任意自然科学问题 → 调研论文与数据 → 本题领域说明 → 完整长流程题 → 拆出若干短流程题 → 各题实现、评分与实跑验收。** 默认以区分强模型的科研能力为设计目标，但只有真实模型比较与独立确认支持时，才称区分度已验证。主流程不要求先选学科配置，不假定某种数据、平台或模型。
 
 默认按**主agent统筹＋一题一个负责子agent**组织：主agent负责调研、总体草案、派工与关键决策；单题负责人将该题细化并做到可运行、可评分、有实跑验收证据，交回主agent复核。先读[分工与逐题交接](references/orchestration.md)，使用其中的派工/决策/回报模板；[ST01交付案例](references/examples/st01-task-delivery.md)说明这种责任范围。
+
+先读[长题先行与短题拆分](references/long-first-decomposition.md)：主控先形成完整长题及科学依赖图，再从其子流程拆题，分别标注`long_workflow`和`short_workflow`。短题记录父版本、操作映射、分区检查点及独立评分；长题仍端到端验收。旧草案标签不改变此生成顺序。
 
 先识别当前角色：直接承接用户套题需求的是主控；收到指定task_id和派工单的是`task_owner`，只执行本题，不重新建立全局计划或再次把本题交给另一个owner。独立审查/solver按其限定任务执行，不进入主控循环。
 
@@ -30,8 +32,8 @@ python3 "<SKILL_DIR>/scripts/check_project.py" "<OUTPUT_DIR>" --level draft
 
 ## 默认执行策略
 
-- 主agent先调查并形成总体草案和任务板，再从一题的训练／开发验证闭环开始；用户指定多题时，继续逐题推进所定范围。未指定数量时默认一个题型试点；研究候选不自动全部初始化。每个owner只负责一个task_id与版本，独立题可按依赖和共享配额并行。默认真实数据为主体；模拟/半合成控制标明其支持范围。
-- 默认端到端：研究问题 → 论文与数据调查 → 本题领域说明及能力锚 → concept → 数据审计与配对 → recipe/草案 → 独立批评 → 实现 → 参考与评分 → 控制与隔离复跑 → 开发试解 → 冻结独立确认 → 归档与经验卡。确认预算或模型未定时继续前置工作，区分度保持待验证。
+- 主agent先调查并形成完整长题草案和任务板，再冻结拆分方案，给长题及派生短题逐题派工。未指定数量时默认一个长题及其有科学意义的短题构成的题组试点；用户明确限定范围时遵守该范围，不把“题数”静默换算成题组数。每个owner只负责一个task_id与版本，满足检查点前置的题可按共享配额并行。默认真实数据为主体；模拟/半合成控制标明其支持范围。
+- 默认端到端：研究问题 → 论文与数据调查 → 本题领域说明及能力锚 → 长题concept与数据配对 → 完整长题recipe → 短题拆分及检查点契约 → 独立批评 → 各题实现 → 参考与评分 → 控制与隔离复跑 → 开发试解 → 冻结独立确认 → 归档与经验卡。确认预算或模型未定时继续前置工作，区分度保持待验证。
 - 约束确定后自动推进。主控决定不合格数据候选的替换；owner 可按派工单预先批准的候选与来源角色选择，超出该范围先报主控。默认最多连续 5 个候选，保存淘汰理由。用户已授权实跑但未给数字预算时，主控按实际数据大小和指定执行环境记录保守上限并分配；明显超出已有授权的资源或收费调用才解决具体缺项。null 不是无限预算，不因缺少一个预算数字阻止已授权的小规模工作。
 - 模型接口和预算可用时，每版本默认 3 次新上下文试解，只作运行与评分排错；初版后最多 3 轮修订，可配置。这不是强模型标定面板。真正的比较按[强模型标定](references/strong-model-calibration.md)登记不同精确模型版本、共同预算、科研主终点、实用差异及独立确认设计；不自动启动大批收费调用。
 - 用户要求提高难度或需分析满分现象时，读[科研决策深度与多解](references/decision-difficulty.md)。让关键科研决定进入有证据支持的评分，核验真实案例是否触发其后果。全满分、全失败、仅接口差异均不能证明所需区分度；允许合理多解与有依据的暂缓。
@@ -42,7 +44,7 @@ python3 "<SKILL_DIR>/scripts/check_project.py" "<OUTPUT_DIR>" --level draft
 ## 不变量
 
 - 从论文具体图表或结果追到问题、方法、输入及观测单位，登记改编。论文结论不是本题硬编码答案。允许负结果、未知、不可辨识性和有依据的不同路线。
-- 流程题须有相互依赖的科学判断和可核查交接。入口可为领域合理的原始材料或明确检查点，不能用未声明旧结果代替本次上游；无需凑固定步数。
+- 长题保留相互依赖的科学判断和真实交接；短题是该长题可独立评价的科学子流程，可以有多个操作。题型不由命令数或固定步数决定。给定检查点明确列为已提供能力；长题本次上游不得由短题标准答案代替，短题成绩不拼成长题成绩。
 - train/validation 按原研究、实体及派生谱系隔离；切片、改名、下采样不产生独立来源。共用参考库可声明，评测案例不可共享。单位、测量通道和表示分支也要双向覆盖；必要的可逆单位重表达须保留真实物理量和原来源，不能算新增试件。开发验证不充当最终盲测。
 - 公开对象键、单位、缺失值、容差、等价答案、必交材料与硬要求。评分器使用同一契约；字段布局不能成为未公开考点。必需输出通常是包含关系，合法额外文件不能引起失分。
 - 参考解一致性、交叉实现、模拟标签、独立实验真值、专家审阅分别记账。自动检查通过不等于科学审阅完成。
@@ -62,6 +64,8 @@ python3 "<SKILL_DIR>/scripts/package_release.py" "<OUTPUT_DIR>" --output "<RELEA
 ```
 
 release 要有两侧数据审计、参考、独立核对、控制、隔离、发行解包复跑证据。先按白名单制作临时 staging 并解包验证，写证据后再正式打包。脚本不执行科学实验，出题 agent 必须提供真实运行记录。
+
+题组另运行`check_family.py <CAMPAIGN_DIR> --level design`及`--level build`，核对父子绑定、图映射、切入检查点和家族暴露记录，见[题组机器契约](references/workflow-family-contract.md)。同源父子题不算新增独立科学样本，模型的仅长题、仅短题、先短后长条件分别报告。
 
 难题目标另按[难度记录契约](references/difficulty-contract.md)填 `authoring/difficulty.json`，执行：
 

@@ -1,20 +1,26 @@
 {
-  "version": "v0.2.0",
+  "version": "v0.3.0",
   "date": "2026-12-02",
   "skill": "scientific-workflow-bench",
-  "skill_files": 49,
-  "zip_sha256": "ae58bf767b339c39f8828f58f19b0a4924e25556786d1f4ddb9877fd77e2aae4",
-  "previous_release": "v0.1.1",
+  "skill_files": 54,
+  "zip_sha256": "5efcb67e678ce168332b6189d09db71dd34df3acc972f8312de39ed0350c3e5c",
+  "previous_release": "v0.2.0",
+  "generation_order": [
+    "research papers and data",
+    "design one complete long workflow",
+    "derive shorter scientific subworkflows",
+    "implement and validate each task independently"
+  ],
   "orchestration": {
-    "lead": "research, suite draft, task dispatch, scientific scope/resource decisions, evidence review and suite release",
-    "task_owner": "one task_id/revision; detailed design, train/validation data, reference/scorer, real runs, controls, replay and per-task archive",
-    "templates": [
-      "campaign.md",
-      "task-order.md",
-      "decision-request.md",
-      "task-return.md"
-    ],
-    "case_reference": "ST01 delivery pattern derived from existing records; not rerun"
+    "lead": "research, complete long-task design, decomposition, delegation, decisions and evidence review",
+    "task_owner": "one long or short task_id at a time, including both train and validation",
+    "family": "one long parent with versioned operation mappings and same-split input checkpoints for derived short tasks",
+    "scoring": "report long and short tasks separately; related tasks are not independent scientific samples"
+  },
+  "new_interfaces": {
+    "init_project": "defaults to long_workflow; --task-kind short_workflow --parent-task binds a long parent",
+    "check_family": "campaign_root --level design|build [--json report]",
+    "legacy_projects": "remain compatible with an unclassified-task warning; not silently reclassified"
   },
   "retained_spatial_reference": {
     "source_name": "空间组学与组织计算生物学题目设计草案.md",
@@ -25,19 +31,19 @@
     "copy_sha256": "d62ceb4927d6959c64e339f4d48ed52c17a86a1415c1dbf6428e3d4e81574fe0"
   },
   "verification": {
+    "regression_tests_run_this_release": true,
+    "regression_tests_passed": 135,
+    "new_family_tests_passed": 29,
+    "cli_controls_passed": 3,
+    "independent_synthetic_record_probes_passed": 8,
+    "independent_document_and_contract_review": "no remaining substantive findings",
     "local_links_checked": true,
-    "zip_content_matches_manifest": true,
+    "historical_draft_snapshot_unchanged": true,
     "quick_validate_exit_code": 0,
-    "scripts_and_existing_project_templates_unchanged": true,
-    "regression_tests_passed": 106,
-    "independent_targeted_checks_passed": 4,
-    "regression_tests_run_this_release": false,
-    "regression_basis": "Inherited v0.1.0 code results; no script or existing project-template change. This release verifies orchestration docs, a bounded synthetic metadata handoff, and packaging.",
-    "independent_document_review_findings_closed": true,
-    "bounded_synthetic_owner_handoff_checked": true,
+    "zip_content_matches_manifest": true,
     "new_scientific_task_execution": false,
     "new_model_panel_performed": false,
     "scientific_validity_established_by_packaging": false
   },
-  "scope": "Lead-agent research and decision ownership with one full-delivery owner per task. Remote constraints and shared budgets propagate to task orders. No new science task or strong-model calibration is claimed."
+  "scope": "Enforces long-first authoring and recorded decomposition boundaries. Software checks validate declared records and file bindings, not real scientific provenance, chronology, checkpoint correctness or strong-model discrimination."
 }
