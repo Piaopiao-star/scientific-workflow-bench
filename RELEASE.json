@@ -1,0 +1,14 @@
+{
+  "version": "v0.1.0",
+  "date": "2026-12-02",
+  "skill": "scientific-workflow-bench",
+  "skill_files": 40,
+  "zip_sha256": "d2ba908859e99f5f81ca43806bbaf527e47b1c03816d9c99642eb40d276a0869",
+  "verification": {
+    "regression_tests_passed": 106,
+    "independent_targeted_checks_passed": 4,
+    "new_model_panel_performed": false,
+    "scientific_validity_established_by_packaging": false
+  },
+  "scope": "First GitHub packaging release of the skill. Scientific benchmark and strong-model discrimination results require task-specific evidence."
+}

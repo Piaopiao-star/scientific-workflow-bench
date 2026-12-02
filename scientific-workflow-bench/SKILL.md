@@ -1,0 +1,72 @@
+---
+name: scientific-workflow-bench
+description: Generate executable workflow benchmarks from any natural-science question through paper and data research, task-specific domain definition, drafts, implementation, scoring, and real acceptance runs. Preserve scientific decision depth and reasonable alternative solutions; calibrate hard benchmarks for differences among strong models. Not for merely solving an existing task or summarizing literature.
+---
+
+# 科学流程题自动生成
+
+**任意自然科学问题 → 调研论文与数据 → 自动生成本题领域说明 → 写草案 → 实现题目和评分 → 实跑验收。** 默认以区分强模型的科研能力为设计目标，但只有真实模型比较与独立确认支持时，才称区分度已验证。主流程不要求先选学科配置，不假定某种数据、平台或模型。
+
+## 开始与路由
+
+1. 读取当前请求、项目状态、可用环境和预算。已有授权与边界持续有效，不逐阶段重复审批。无既定领域时，从用户目标提出候选，以科学意义、可得证据、可验证性和预算筛选。
+2. 读 [详细 pipeline](references/pipeline.md)，从最早未完成且前置满足的阶段继续；已有草案先核对证据和可行性，不重写已确认目标。
+3. 读[从研究生成领域说明](references/domain-adaptation.md)。由本题论文、数据与研究目标确定对象、单位、输入层级、判据和限制，写入 `domain-profile.json`。这是研究产物，不是领域注册表。
+4. 以[原题能力锚](references/difficulty-anchors.md)对照输入粒度、证据依赖、歧义、混杂、不可辨识性和自由决策，填 `authoring/difficulty.md`。用户要求普通教学题时可改目标；不能用原题的旧低分替代强模型难度证据。
+5. 只有能帮助当前调查时才读已有示例：[基因组](references/domains/genomics.md)、[蛋白质组](references/domains/proteomics.md)、[单细胞](references/domains/single-cell.md)、[材料拉伸](references/domains/materials-tensile.md)。它们不是支持领域清单，引用的对象与参数都须对本题重新核验。
+6. 新项目可用标准库脚本；`<SKILL_DIR>` 是本文件所在目录，路径含空格时加引号：
+
+```bash
+python3 "<SKILL_DIR>/scripts/init_project.py" "<OUTPUT_DIR>" --field "任意自然科学问题" --task-id "pilot-01"
+# 完成调查、recipe及交付/评分定义后再检查；空框架会报告缺项
+python3 "<SKILL_DIR>/scripts/check_project.py" "<OUTPUT_DIR>" --level draft
+```
+
+初始化只产生 `unresearched` 框架。agent 随后完成研究与填写，不让用户自己编领域配置。`--example` 显式复用历史示例，旧 `--profile` 只保留兼容。按[项目契约](references/contract.md)填配置与清单；脚本均使用标准库。
+
+## 默认执行策略
+
+- 先完成一个题型的训练／开发验证试点，再按能力覆盖图扩批。“一组”默认指一个题型的两侧配对；多个候选只列在同一concept表中，不自动初始化多个项目。默认真实研究数据为主体；模拟/半合成控制必须标明，其标签只支持构造范围内的判断。
+- 默认端到端：研究问题 → 论文与数据调查 → 本题领域说明及能力锚 → concept → 数据审计与配对 → recipe/草案 → 独立批评 → 实现 → 参考与评分 → 控制与隔离复跑 → 开发试解 → 冻结独立确认 → 归档与经验卡。确认预算或模型未定时继续前置工作，区分度保持待验证。
+- 约束确定后自动推进。不合格数据候选自动更换，默认最多连续 5 个候选，保存淘汰理由。用户已授权实跑但未给数字预算时，先按实际数据大小和可用环境选择保守的本地上限并记录；明显超出已有授权的资源或收费调用才解决具体缺项。null 不是无限预算，不因缺少一个预算数字阻止已授权的小规模工作。
+- 模型接口和预算可用时，每版本默认 3 次新上下文试解，只作运行与评分排错；初版后最多 3 轮修订，可配置。这不是强模型标定面板。真正的比较按[强模型标定](references/strong-model-calibration.md)登记不同精确模型版本、共同预算、科研主终点、实用差异及独立确认设计；不自动启动大批收费调用。
+- 用户要求提高难度或需分析满分现象时，读[科研决策深度与多解](references/decision-difficulty.md)。让关键科研决定进入有证据支持的评分，核验真实案例是否触发其后果。全满分、全失败、仅接口差异均不能证明所需区分度；允许合理多解与有依据的暂缓。
+- 超预算先换候选；范围冻结前可明确重设计。冻结后改变输入层级、删步骤或下采样，必须新版本重新验收，不能保留“全量完成”声明。
+- 有多 agent 工具时并行做文献/数据审计、领域批评、实现和独立复核。共享冻结契约，不向独立 solver 提供私有答案或历史试解。无多 agent 工具时按角色串行。
+
+## 不变量
+
+- 从论文具体图表或结果追到问题、方法、输入及观测单位，登记改编。论文结论不是本题硬编码答案。允许负结果、未知、不可辨识性和有依据的不同路线。
+- 流程题须有相互依赖的科学判断和可核查交接。入口可为领域合理的原始材料或明确检查点，不能用未声明旧结果代替本次上游；无需凑固定步数。
+- train/validation 按原研究、实体及派生谱系隔离；切片、改名、下采样不产生独立来源。共用参考库可声明，评测案例不可共享。单位、测量通道和表示分支也要双向覆盖；必要的可逆单位重表达须保留真实物理量和原来源，不能算新增试件。开发验证不充当最终盲测。
+- 公开对象键、单位、缺失值、容差、等价答案、必交材料与硬要求。评分器使用同一契约；字段布局不能成为未公开考点。必需输出通常是包含关系，合法额外文件不能引起失分。
+- 参考解一致性、交叉实现、模拟标签、独立实验真值、专家审阅分别记账。自动检查通过不等于科学审阅完成。
+- 至少实测空交付、针对关键错误、等价正确、复制旧答案四类控制；补充领域特有错误。关键错答必须触发公开关键条件失败或有效拒绝，仅略降总分不算验收通过。
+- fresh replay 核对输入、代码、实际输出文件及源码交付；成功run填写output_root和output_sha256，不能只给自报文件名。exit 0 不证明交付完整。资源限制和隔离要实际探测，区分地址空间、RSS及整进程树口径；提示“不要读答案”不构成沙箱。详见 [运行证据与故障处理](references/runtime-evidence.md)。
+- 试解基础设施故障和科学错误分开。评分器修复后封存原提交重评，保留新旧版本；不冒充新作答。改题增加有意义的证据依赖，不以答错率为唯一目标。
+- 开发反馈可改下一版本；最终盲测不得用于挑题、调阈值或改答案。被查看结果的材料降为开发数据。
+
+## 交付
+
+按 [评分、验收与试解规范](references/evaluation.md) 实跑，然后检查记录一致性：
+
+```bash
+python3 "<SKILL_DIR>/scripts/check_project.py" "<OUTPUT_DIR>" --level build
+python3 "<SKILL_DIR>/scripts/check_project.py" "<OUTPUT_DIR>" --level release --json "<CHECK_REPORT>"
+python3 "<SKILL_DIR>/scripts/package_release.py" "<OUTPUT_DIR>" --output "<RELEASE_DIR>"
+```
+
+release 要有两侧数据审计、参考、独立核对、控制、隔离、发行解包复跑证据。先按白名单制作临时 staging 并解包验证，写证据后再正式打包。脚本不执行科学实验，出题 agent 必须提供真实运行记录。
+
+难题目标另按[难度记录契约](references/difficulty-contract.md)填 `authoring/difficulty.json`，执行：
+
+```bash
+python3 "<SKILL_DIR>/scripts/check_difficulty.py" --project "<OUTPUT_DIR>" --level design
+python3 "<SKILL_DIR>/scripts/check_difficulty.py" --project "<OUTPUT_DIR>" --level admission --output "<DIFFICULTY_REPORT>"
+```
+
+该脚本核对记录、文件及判定条件，输出 `record_gate_passed`，不认证科学或统计真实性。旧项目仍能计算发行；缺少真实面板、科学审阅或独立确认时，不能进入“区分度已确认”的难题集。单题候选与整套benchmark的确认分开，不能要求每题都产生显著差距。
+
+交付领域覆盖、详细草案、数据与操作配对、公开题包、维护者参考/评分、环境、验收及局限。计算验收、独立来源验证、agent 标定、科学审阅、正式通过分别报告；未做保持 pending，不杜撰综合分或通过线。安装或结构检查不代表该领域已经科学验证。
+
+仅生成本地归档；对外发布、仓库操作、远程资源和收费调用不由skill扩大授权。项目经验写 authoring/experience.md，不自动改全局记忆或skill。背景见 [来源及方法映射](references/provenance.md)。

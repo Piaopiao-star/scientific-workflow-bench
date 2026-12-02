@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "mode": "full",
+  "target_task_families": 1,
+  "benchmark_goal": "strong_model_discrimination",
+  "budget": {"cpu_threads": null, "memory_gb": null, "wall_hours": null, "download_gb": null, "storage_gb": null, "model_calls": null},
+  "solver": {"enabled": "auto", "purpose": "development_smoke_test", "trials_per_version": 3, "max_revision_rounds": 3},
+  "max_candidate_attempts": 5,
+  "execution_environment": null,
+  "input_policy": "real_primary_with_declared_controls",
+  "final_blind_test": false,
+  "notes": []
+}

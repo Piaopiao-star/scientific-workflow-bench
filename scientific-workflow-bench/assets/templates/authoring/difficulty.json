@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "goal": "strong_model_discrimination",
+  "design": {
+    "domain_profile_sha256": null,
+    "capability_anchor": null,
+    "anchor_mapping": null,
+    "anchor_evidence": null,
+    "public_contract": null,
+    "leakage_review": {"reveals_full_decision": null, "rationale": null, "evidence": null},
+    "multiple_solutions": {"routes": [], "acceptance_rule": null, "restriction_rationale": null, "evidence": null},
+    "decisions": [],
+    "endpoints": [],
+    "baselines": [],
+    "models": [],
+    "harness": {"protocol": null, "budget_plan": null, "fairness_rationale": null},
+    "sample_plan": {
+      "case_count": null,
+      "repeats_per_model_case": null,
+      "rationale": null,
+      "independent_unit": null,
+      "cluster_unit": null,
+      "interval_method": null,
+      "interval_level": null,
+      "multiplicity": null,
+      "stopping_rule": null,
+      "infrastructure_policy": null
+    },
+    "comparisons": [],
+    "split_plan": null
+  },
+  "admission": {
+    "preregistration": null,
+    "results": null,
+    "report": null,
+    "scientific_review": null,
+    "statistical_review": null
+  }
+}

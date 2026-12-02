@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "task_id": "",
+  "version": "0.1.0",
+  "scientific_field": "",
+  "stage": "draft",
+  "sources": [],
+  "operations": [],
+  "instances": {
+    "train": {"source_ids": [], "operation_ids": [], "input_layer": null, "scope": null},
+    "validation": {"source_ids": [], "operation_ids": [], "input_layer": null, "scope": null}
+  },
+  "public_files": [{"path": "public/instruction.md", "sha256": null, "role": "instruction", "split": "both", "source_id": null}],
+  "private_files": [],
+  "deliverables": [],
+  "rubric": [],
+  "critical_requirements": [],
+  "runs": [],
+  "controls": [],
+  "evidence": {
+    "data_audit": {"status": "pending", "records": [], "reason": null},
+    "reference_runs": {"status": "pending", "records": [], "reason": null},
+    "independent_check": {"status": "pending", "records": [], "reason": null},
+    "controls": {"status": "pending", "records": [], "reason": null},
+    "isolation": {"status": "pending", "records": [], "reason": null},
+    "package_replay": {"status": "pending", "records": [], "reason": null},
+    "source_independent_validation": {"status": "pending", "records": [], "reason": null},
+    "agent_calibration": {"status": "pending", "records": [], "reason": null},
+    "scientific_review": {"status": "pending", "records": [], "reason": null},
+    "formal_acceptance": {"status": "pending", "records": [], "reason": null}
+  }
+}

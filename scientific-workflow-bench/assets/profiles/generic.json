@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "generic",
+  "scientific_field": "",
+  "status": "unresearched",
+  "origin": {
+    "kind": "generic_framework",
+    "example": null,
+    "selection": "default"
+  },
+  "definition_basis": {
+    "scientific_question": null,
+    "literature_status": "pending",
+    "data_status": "pending",
+    "source_records": [],
+    "evidence_checked_at": null
+  },
+  "entities": [],
+  "input_layers": [],
+  "capabilities": [],
+  "source_grouping": [],
+  "equivalences": [],
+  "critical_errors": [],
+  "truth_limits": [],
+  "resource_notes": [],
+  "research_questions": [
+    "本题要回答什么科学问题；哪些论文、图表和可用数据支持其可解性？",
+    "数据中的对象、观测单位、独立单位、重复层级、单位和来源谱系是什么？",
+    "输入处于什么测量或处理层级；哪些决定由本题求解，哪些已经提供？",
+    "哪些科学决定影响下游结论；允许哪些方法，各需哪些可核查证据？",
+    "如何配对来源独立且能力可比的训练与验证案例？",
+    "哪些判据、等价答案、关键错误和真值限制有本题证据支持？",
+    "当前数据访问、许可、软件、仪器、算力和时间是否允许完成本题？"
+  ]
+}

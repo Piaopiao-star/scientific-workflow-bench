@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "id": "materials-tensile",
+  "scientific_field": "材料科学：单轴拉伸测量、工程量与区间证据解释",
+  "status": "starter",
+  "entities": [
+    "time_ordered_measurement_row",
+    "tensile_test_record",
+    "test_specimen",
+    "material_label",
+    "source_study_or_acquisition_project",
+    "production_batch_if_documented",
+    "specimen_geometry",
+    "measurement_channel",
+    "diagnostic_window",
+    "derived_engineering_curve",
+    "reproducible_submission"
+  ],
+  "input_layers": [
+    "instrument_exported_force_and_deformation_channels_with_specimen_geometry",
+    "source_reported_engineering_strain_with_declared_provenance",
+    "declared_reversible_unit_representation_of_existing_measurements"
+  ],
+  "capabilities": [
+    {
+      "id": "specimen_traceability",
+      "label": "识别观测行、试件、材料组、研究与来源谱系",
+      "input_types": [
+        "specimen_manifest",
+        "source_file_hash",
+        "geometry_metadata",
+        "time_ordered_curve"
+      ],
+      "evidence": [
+        "研究/试件ID与文件哈希绑定",
+        "全量试件和行数",
+        "观测层级及未知批次独立性的声明"
+      ],
+      "pitfalls": [
+        "曲线点当独立试件",
+        "研究独立当生产批次独立",
+        "切片或重表达当新来源"
+      ]
+    },
+    {
+      "id": "engineering_quantities",
+      "label": "依据物理单位和指定通道构造工程应力应变",
+      "input_types": [
+        "force_N_or_kN",
+        "deformation_percent_or_mm",
+        "area_mm2",
+        "gauge_length_mm",
+        "declared_channel_type"
+      ],
+      "evidence": [
+        "逐点工程量与原行身份",
+        "单位换算",
+        "指定通道及几何来源"
+      ],
+      "pitfalls": [
+        "kN漏乘1000",
+        "百分应变未除100",
+        "mm变形未除标距",
+        "错误截面积",
+        "crosshead替换指定变形通道",
+        "重表达长度冒称新实测引伸计"
+      ]
+    },
+    {
+      "id": "record_coverage_diagnostics",
+      "label": "区分观察峰值、峰后覆盖及通道行为",
+      "input_types": [
+        "complete_engineering_curve_in_acquisition_order"
+      ],
+      "evidence": [
+        "第一次记录最大力对应行",
+        "峰后下降及覆盖诊断",
+        "峰前应变回退次数"
+      ],
+      "pitfalls": [
+        "最大记录应力无条件称认证UTS",
+        "末点视为断裂",
+        "静默裁剪负力/峰后/跳变",
+        "应变排序破坏采集顺序"
+      ]
+    },
+    {
+      "id": "interval_diagnostics",
+      "label": "计算公开共同窗口并评价斜率敏感性",
+      "input_types": [
+        "prepeak_force_fraction_windows",
+        "engineering_stress_strain_pairs"
+      ],
+      "evidence": [
+        "窗口成员数量和行号边界",
+        "带截距OLS斜率/截距/r2或公开退化状态",
+        "正斜率候选间敏感性"
+      ],
+      "pitfalls": [
+        "强制正斜率而删点",
+        "忽略退化窗口",
+        "r2高视作物理弹性证明",
+        "spread误称置信区间"
+      ]
+    },
+    {
+      "id": "evidence_based_selection",
+      "label": "作出有依据的窗口选择或暂不选择",
+      "input_types": [
+        "window_diagnostics",
+        "channel_diagnostics",
+        "source_limitations"
+      ],
+      "evidence": [
+        "同试件窗口引用",
+        "明确理由和限制",
+        "interval_slope_only主张",
+        "可改变解释的补证"
+      ],
+      "pitfalls": [
+        "复制固定参考偏好",
+        "null无证据",
+        "区间斜率冒称本征模量",
+        "把固定OLS当唯一允许科学算法"
+      ]
+    },
+    {
+      "id": "specimen_level_aggregation",
+      "label": "在研究内部按试件汇总材料组",
+      "input_types": [
+        "specimen_peak_diagnostics",
+        "study_and_material_membership"
+      ],
+      "evidence": [
+        "完整成员集合",
+        "试件数与读数数分列",
+        "试件记录峰值的中位数/min/max"
+      ],
+      "pitfalls": [
+        "混合两个研究作因果结论",
+        "按曲线点加权伪造独立重复",
+        "未说明批次未知"
+      ]
+    },
+    {
+      "id": "reproducible_analysis",
+      "label": "按参数化入口从当前输入重建全部成果",
+      "input_types": [
+        "current_split_inputs",
+        "submitted_source_code",
+        "empty_output_directory"
+      ],
+      "evidence": [
+        "输入/代码/输出哈希",
+        "所需源码和完整交付",
+        "可信执行器回执与fresh replay"
+      ],
+      "pitfalls": [
+        "exit0替代完整交付核验",
+        "只复制旧答案",
+        "运行自报清单漏掉正式必需产物",
+        "文字承诺冒充隔离"
+      ]
+    }
+  ],
+  "source_grouping": [
+    "原始研究或采集项目及机构",
+    "原始试件与其完整测试记录",
+    "有证据的测试日期；发布日和代码日期单独登记",
+    "同一试件的切片、格式转换、单位重表达、版本修订归同一谱系",
+    "生产批次只有明确记录时才作为独立层级",
+    "公开方法/标准与评测案例分开登记"
+  ],
+  "equivalences": [
+    "输出行和数组排序不影响按键/集合比较",
+    "公开容差内数值等价、无歧义数值字符串和明确布尔表示",
+    "依据公开元数据作正确物理单位转换",
+    "保留共同诊断时允许额外合理科学方法",
+    "有依据的不同正斜率窗口选择或暂不选择",
+    "必需交付满足包含关系时允许合法额外文件"
+  ],
+  "critical_errors": [
+    "C1 输入身份、全部试件/行或源几何错配",
+    "C2 单位、面积或指定变形通道错误",
+    "C3 数值诊断不对应真实原行或伪造区间证据",
+    "C4 汇总混研究或把点当试件",
+    "C5 缺少可换输入源码、真实fresh replay或完整成果",
+    "源性能答案泄漏",
+    "未声明改变数据范围或科学处理",
+    "将计算证据冒称实验真值或专家审阅"
+  ],
+  "truth_limits": [
+    "工程量可按公开定义逐点复算；这一事实不证明仪器校准准确",
+    "观察最大值不是无条件认证UTS或断裂性能",
+    "本次试点的三个固定OLS窗口是共同诊断接口，不是唯一科学弹性算法；新项目需另行定义并论证窗口",
+    "窗口斜率不默认等于本征杨氏模量；高r2不保证物理解释",
+    "区间spread是敏感性指标，不是置信区间",
+    "可逆重表达不新增试件、来源或仪器测量",
+    "工程到真应力的均匀变形近似不能无条件延伸到颈缩后",
+    "研究独立、试件独立和生产批次独立分别判定",
+    "公开开发验证不是盲测；有限试解不建立稳定成功率",
+    "自动计算与独立科学审阅分列，比例按任务定义；未审保持pending/null"
+  ],
+  "resource_notes": [
+    "适用CPU表格/时间序列分析；不要求GPU、特定服务器、操作系统或模型",
+    "solver可使用Python标准库；源格式抽取依赖属于维护者侧",
+    "具体CPU、内存、时长、下载/存储和模型预算从项目config读取",
+    "实际隔离和离线约束必须由目标执行环境与边界探针证实"
+  ]
+}

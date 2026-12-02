@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "id": "single-cell",
+  "scientific_field": "single_cell_transcriptomics",
+  "status": "starter",
+  "entities": ["study", "biological_unit", "donor", "condition", "library", "sequencing_run", "cell_barcode", "cell", "feature", "umi", "cluster", "annotation_level", "trajectory_state", "interaction_candidate"],
+  "input_layers": ["raw_reads", "raw_count_matrix", "filtered_count_matrix", "validated_qc_checkpoint", "validated_cluster_checkpoint", "annotated_counts_with_design", "research_evidence_package"],
+  "capabilities": [
+    {
+      "id": "read_to_matrix",
+      "label": "读段、chemistry与计数矩阵生成",
+      "input_types": ["raw_reads"],
+      "evidence": ["研究/供者/文库/run映射与read角色", "配对、barcode/UMI、chemistry及reference核验", "本次raw/filtered矩阵、计数日志和哈希"],
+      "pitfalls": ["单份转录本read冒充完整输入", "run当供者", "前缀或下采样冒充完整研究", "维护者矩阵算作agent计数能力"]
+    },
+    {
+      "id": "cell_qc",
+      "label": "质量评估、双细胞与保留决策",
+      "input_types": ["raw_count_matrix", "filtered_count_matrix"],
+      "evidence": ["按细胞重算指标、单位与分样本依据", "保留决定到实际counts的完整交接", "异常剔除与正常/稀有群保留控制"],
+      "pitfalls": ["全留或全删取得高分", "只交决定表未落实筛选", "覆盖原始counts", "真实细胞缺标签却宣称准确率"]
+    },
+    {
+      "id": "representation_clustering",
+      "label": "表示、聚类与稳定性",
+      "input_types": ["validated_qc_checkpoint", "filtered_count_matrix"],
+      "evidence": ["counts、变换与表示来源", "细胞分区、参数及重拟合稳定性", "必要的结构或保真度证据"],
+      "pitfalls": ["强制群编号或嵌入坐标相同", "只比较提交表而不重算稳定性", "群数冒充已验证细胞类型数"]
+    },
+    {
+      "id": "batch_assessment",
+      "label": "批次可辨识性与处理决策",
+      "input_types": ["validated_qc_checkpoint", "validated_cluster_checkpoint", "annotated_counts_with_design"],
+      "evidence": ["设计矩阵、批次与生物变量关系", "处理或不处理的依据", "受保护变量、矩阵与指标一致性"],
+      "pitfalls": ["完全混杂仍声称校正成功", "未知技术批次被虚构", "理由不是固定词就扣分"]
+    },
+    {
+      "id": "hierarchical_annotation",
+      "label": "分层注释、反证与未知处理",
+      "input_types": ["validated_cluster_checkpoint", "annotated_counts_with_design"],
+      "evidence": ["marker或参考来源、支持与反证", "细胞身份、层级标签与unknown语义一致", "合理粗标签、冲突与未定状态"],
+      "pitfalls": ["植入标签当独立真实标签", "全判unknown逃避分析", "合法True/False表示被误拒", "字段语义矛盾被宽松转换掩盖"]
+    },
+    {
+      "id": "donor_differential_enrichment",
+      "label": "供者层差异与方向性富集",
+      "input_types": ["annotated_counts_with_design"],
+      "evidence": ["独立单位、配对、contrast与有效样本", "效应、不确定性、检验状态与多重检验族", "可检测背景、ID映射与全部合格通路"],
+      "pitfalls": ["细胞伪重复", "错配供者或方向", "空前景却合格的通路被错误删除", "阴性结果解释为等效"]
+    },
+    {
+      "id": "trajectory_analysis",
+      "label": "状态轨迹、连通性与动态关联",
+      "input_types": ["validated_cluster_checkpoint", "annotated_counts_with_design"],
+      "evidence": ["谱系与根节点先验", "连通性、拟时序、可支持分支和动态关联", "未知分支与局限"],
+      "pitfalls": ["采样时间当独立谱系真值", "缺失分支与字符串nan混为一谈", "本应已分配分支被缺失替代", "拟时序声称真实命运或因果"]
+    },
+    {
+      "id": "composition_communication",
+      "label": "供者组成与通信候选路线",
+      "input_types": ["annotated_counts_with_design"],
+      "evidence": ["声明选择组成、通信或两者及理由", "组成分母或配体受体/复合体支持", "供者覆盖、留一敏感性和可定位候选证据"],
+      "pitfalls": ["细胞比例等于绝对组织数量", "复合体缺亚基仍算完整", "RNA表达当真实功能通信", "多跑一条路线自动加最高分"]
+    },
+    {
+      "id": "evidence_research_design",
+      "label": "事实追溯与后续研究设计",
+      "input_types": ["research_evidence_package", "annotated_counts_with_design"],
+      "evidence": ["事实到源表行键、字段和数值", "证据支持范围与替代解释", "独立样本、对照、终点和支持/反驳条件"],
+      "pitfalls": ["参考数值当生物真值", "只按篇幅或发现数量评分", "数值满分但缺复跑源码仍判完整通过"]
+    }
+  ],
+  "source_grouping": [
+    "按原始研究、供者或细胞系身份及派生谱系整组隔离，不能只看accession不重名。",
+    "同来源FASTQ、矩阵、子集、作者标签、参考/marker资源、检查点及结果包随源分区。",
+    "匿名供者或clone身份不明保留未知；不同前缀不证明独立。",
+    "验证控制从验证分区独立构建并记录生成谱系；复制训练fixture换种子不算来源独立。",
+    "开发验证可选版本但不再称最终盲测。"
+  ],
+  "equivalences": [
+    "按文库上下文中的细胞键和feature键比较；行列重排等价，对象丢失或counts变化不等价。",
+    "群编号置换可以等价；开放方法使用预定分区、稳定性或保真度指标，不要求嵌入坐标逐值相同。",
+    "公开声明TSV布尔接受的大小写；True/False与true/false可等价，但不能任意强转非空文本或数字。",
+    "声明后允许H5AD真实缺失branch与TSV空字段等价；字面nan/None/null不自动是缺失，已分配branch不能被擦除。",
+    "理由可声明为非空字符串或非空字符串列表；空、混合、嵌套或数值类型不自动等价。",
+    "公开且无歧义的状态、退出码别名和唯一目录布局可以归一化；冲突必须拒绝。",
+    "科学数据正确与执行溯源完整分别计分；错误矩阵阻断依赖，溯源错误不吞掉已独立核实的科学分。"
+  ],
+  "critical_errors": [
+    "错误文库、chemistry、reference、细胞身份或raw/filtered关系。",
+    "细胞/run伪重复、供者错配、错误contrast或完全混杂下的独立效应声明。",
+    "QC决定与实际counts不一致，覆盖counts、丢对象或伪造稳定性和证据。",
+    "参考标签或隐藏答案泄漏，旧结果冒充本次执行。",
+    "exit 0但fresh输出缺科学产物、code、配置或必要日志；数值满分不代替完整性。",
+    "关键错答仅轻微降分且仍能通过时，评分拒绝能力未验收。"
+  ],
+  "truth_limits": [
+    "reference、模拟标签、作者注释、marker判断和独立实验标签分别登记。",
+    "模拟控制及共享marker规则不证明真实细胞标签准确率。",
+    "时间先验不是真实谱系真值，拟时序不证明命运或因果。",
+    "RNA通信候选不证明蛋白作用或功能通信；组成比例不等于绝对细胞数量。",
+    "自动分、科学审阅、完整性、独立来源验证与正式通过分别记录；依赖阻断项标记未验证。",
+    "接口修复、历史静态复评、实际提交重放和新agent作答分别保存；一次作答不估计重复成功率。"
+  ],
+  "resource_notes": [
+    "当前profile针对单细胞转录组；其他模态需独立核实对象、输入与评分契约。",
+    "按候选数据核实工具版本、read布局、物种参考、架构/指令集、许可和离线资源后冻结。",
+    "计数与索引成本须实测；固定前缀或子集不能冒充完整研究运行。",
+    "记录完整计数重放、检查点重跑、容器静态评分和模拟的各自范围，不互相替代。",
+    "区分每进程限制与整题配额、累计时间与墙钟、缓存与冷运行。",
+    "能力可选；3′/5′、新read布局或ADT/VDJ/ATAC等新增模式需补训练前置或标为扩展，不因共用软件而自动覆盖。",
+    "agent包不含gold、隐藏标签、参考源码或维护者证据；新路径实际重跑同时核验源码与配置交付。"
+  ]
+}

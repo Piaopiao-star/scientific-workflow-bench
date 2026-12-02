@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "id": "proteomics",
+  "scientific_field": "proteomics",
+  "status": "starter",
+  "entities": ["study", "biological_unit", "sample", "preparation", "fraction", "run", "spectrum", "psm", "peptide", "precursor", "protein_group", "site_group", "plex", "channel", "transition", "peak_group"],
+  "input_layers": ["vendor_raw", "open_spectra", "unfiltered_search_candidates", "scored_peak_groups", "validated_quantification_checkpoint", "validated_site_checkpoint", "research_evidence_package"],
+  "capabilities": [
+    {
+      "id": "spectrum_preparation_qc",
+      "label": "谱图准备、身份与质量核验",
+      "input_types": ["vendor_raw", "open_spectra"],
+      "evidence": ["原始与转换文件映射、哈希和转换回执", "MS1/MS2、窗口与profile/centroid审计", "可恢复与不可恢复输入的判断"],
+      "pitfalls": ["访问探测代替完整文件核验", "维护者转换计作agent能力", "错误输入被静默丢弃"]
+    },
+    {
+      "id": "dda_identification_inference",
+      "label": "DDA搜索、分层错误控制与蛋白推断",
+      "input_types": ["open_spectra", "unfiltered_search_candidates"],
+      "evidence": ["冻结FASTA、污染物和decoy规则", "完整候选、PSM/肽段/蛋白组各层统计与掩码", "肽段到蛋白组成员及歧义映射"],
+      "pitfalls": ["先删decoy再估计FDR", "PSM通过冒充蛋白组通过", "按历史已鉴定名单缩小搜索库", "展示accession冒充唯一蛋白证据"]
+    },
+    {
+      "id": "label_free_quantification",
+      "label": "无标记定量与覆盖评估",
+      "input_types": ["open_spectra", "validated_quantification_checkpoint"],
+      "evidence": ["峰窗、积分、肽段或组汇总及单位", "观测与缺失掩码、有效覆盖分母", "预定尺度的误差与精密度控制"],
+      "pitfalls": ["删除困难实体提高指标", "共享肽多次作为独立证据", "重复log或归一化", "原始强度解释成绝对摩尔量"]
+    },
+    {
+      "id": "dia_analysis",
+      "label": "DIA提取、错误控制与配方评价",
+      "input_types": ["open_spectra", "scored_peak_groups"],
+      "evidence": ["窗口与解复用记录、谱库和iRT来源", "训练与评分上下文、峰组资格", "声明定量尺度、比例、覆盖与敏感性"],
+      "pitfalls": ["已评分检查点冒充谱图起始", "经验谱库跨分区泄漏", "名义配方比例使用错误归一化尺度", "进样重复冒充生物重复"]
+    },
+    {
+      "id": "tmt_preprocessing",
+      "label": "TMT设计映射与定量预处理",
+      "input_types": ["open_spectra", "validated_quantification_checkpoint"],
+      "evidence": ["sample/plex/channel/fraction/run映射", "校正状态、实际系数与干扰评估", "参考通道及跨plex设计支持"],
+      "pitfalls": ["fraction作为生物重复", "已校正强度再校正", "单plex宣称跨plex已验证", "未知校正系数被默认填入"]
+    },
+    {
+      "id": "ptm_global_analysis",
+      "label": "位点定位与全蛋白联合分析",
+      "input_types": ["open_spectra", "validated_site_checkpoint", "validated_quantification_checkpoint"],
+      "evidence": ["序列版本、修饰位置、定位与歧义集合", "同样本global/phospho匹配", "调整前后效应、缺失支持与敏感性"],
+      "pitfalls": ["鉴定FDR代替定位证据", "同digest配对误作跨时间生物配对", "调整效应解释为占有率或激酶活性"]
+    },
+    {
+      "id": "differential_enrichment",
+      "label": "独立单位差异与功能解释",
+      "input_types": ["validated_quantification_checkpoint", "validated_site_checkpoint"],
+      "evidence": ["独立单位、设计秩、配对与contrast", "tested/not_testable/filtered、效应和不确定性", "多重检验族、合格背景、ID映射与敏感性"],
+      "pitfalls": ["肽段或技术进样伪重复", "混杂下声称独立或因果效应", "整组缺失补造显著性", "蛋白组展开多基因重复计数"]
+    },
+    {
+      "id": "evidence_research_design",
+      "label": "证据整合与后续研究设计",
+      "input_types": ["research_evidence_package", "validated_quantification_checkpoint", "validated_site_checkpoint"],
+      "evidence": ["claim到源文件、实体键和数值", "替代解释与适用边界", "可区分假设的样本、对照、终点及反驳条件"],
+      "pitfalls": ["复制历史论文数字", "阴性结果解释为等效", "参考计算当独立生物真值", "只按发现数或报告篇幅评分"]
+    }
+  ],
+  "source_grouping": [
+    "按原始研究、生物样本和派生谱系整组划分训练、开发验证与测试。",
+    "同来源RAW、mzML、MGF、子集、重命名、工程扰动、检查点和经验谱库不能跨分区冒充独立来源。",
+    "核实跨项目样本与谱库复用；未知身份保留不确定性。",
+    "开发验证参与选版本后不能重新称最终盲测。"
+  ],
+  "equivalences": [
+    "按实体键比较；无业务意义的行序、蛋白组展示编号与成员集合排序可等价。",
+    "比较序列、修饰、成员、NA掩码、单位与尺度；科学对象改变不属于格式等价。",
+    "固定算法按预先测定容差；开放方法按预先声明的科学证据和质量指标，不强制单一reference逐值一致。",
+    "阴性与not_testable可为正确结果，但须符合资格规则并保留应分析对象。"
+  ],
+  "critical_errors": [
+    "错误样本身份、漏run、复制旧答案或未使用本次输入。",
+    "FDR层级混淆、破坏所需target/decoy集合、未声明的错误搜索空间。",
+    "技术进样、fraction、肽段或通道伪装为独立生物重复。",
+    "定位不明确却给唯一位点、错误比较方向或无依据的因果声明。",
+    "exit 0但缺科学产物、源码、配置或执行证据；不得据此授予完整复跑。",
+    "关键错误仅微量降分且仍可正式通过时，评分拒绝能力未验收。"
+  ],
+  "truth_limits": [
+    "同方法reference和独立代码复算证明计算一致性，不等于真实生物真值或经验FDR校准。",
+    "显式模拟和工程扰动仅验证指定分支及输入依赖，不是独立生物holdout。",
+    "PSM、肽段、蛋白组、DIA峰组/转移、位点定位与差异检验错误控制分别声明。",
+    "已知配方只在声明尺度和可测范围内提供定量证据。",
+    "自动分、科学审阅、完整性、agent标定、独立来源验证与正式通过状态分别记录；未完成项保留未完成。"
+  ],
+  "resource_notes": [
+    "工具及数据库版本按当前候选数据与官方来源核实后冻结，不继承旧任务的服务器或版本。",
+    "核实厂商转换许可、架构、开放格式、参考资源分发和离线运行。",
+    "先测代表性规模再冻结预算；记录冷/缓存运行、阶段时间/墙钟、每进程限制/整题配额。",
+    "原生namespace、容器静态评分、Docker与Harbor全流程各需对应实际证据。",
+    "能力为可选目录；按tool+operation+input_type双向对齐训练验证，新增采集模式需补前置或标为扩展。",
+    "agent包、维护者隐藏材料和运行时分离；新路径解包校验后才登记发行。"
+  ]
+}
