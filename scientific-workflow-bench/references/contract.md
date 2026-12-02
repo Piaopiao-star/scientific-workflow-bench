@@ -67,7 +67,7 @@ project/
 - `runs[].scorer_sha256` 和 `controls[].scorer_sha256` 是 `{path:hash}`。release 时必须覆盖当前 private_files 中所有role=scorer或scorer_dependency的文件，核对实际hash；build若已有记录则核验已填锁。评分器/依赖改变后，旧评分和控制不能继续沿用，须封存输出重评并生成新记录；科学执行是否需重跑由改变影响决定。
 - draft允许尚未执行的空锁；状态和日志不能伪造。入口、scorer锁和回放关系增强记录一致性，仍不自动证明记录真实。
 
-init_project只创建新目录，不覆盖已有项目；默认接受任意field并复制空领域框架，status为unresearched。--example显式引用历史示例，旧--profile保留兼容且互斥；示例副本也需重新调查。check_project不执行提交内容，不修改project；--json报告只写调用者指定位置。package_release必须先执行release检查，然后通过public_files与private_files白名单生成agent.tar.gz和maintainer.tar.gz，并输出release-manifest.json（文件列表、hash及未完成状态）；任何绝对路径、..、符号链接、重名成员均拒绝。归档输出放在项目外，避免自包含。只打本地包，不push、不发布。
+init_project只创建新目录，不覆盖已有项目；默认接受任意field并复制空领域框架，status为unresearched。--example显式引用历史示例，旧--profile保留兼容且互斥；示例副本也需重新调查。check_project不执行提交内容，不修改project；--json报告只写调用者指定位置。package_release必须先执行release检查，然后通过public_files与private_files白名单生成agent.tar.gz和maintainer.tar.gz，并输出release-manifest.json（文件列表、hash及未完成状态）；任何绝对路径、..、符号链接、重名成员均拒绝。归档输出放在项目外，避免自包含。脚本只在其已授权执行主机上生成包，不push、不发布。
 
 发行闭包：sources、evidence、runs 中引用的证据文件和输入/代码hash对应文件，均须列入 public_files 或 private_files 白名单；每个 `output_root/output_sha256键` 对应的实际产物须列入 private_files；七份必需 authoring 文档也须列入。自动收入维护者包的 config.json、task.json、domain-profile.json 无须重复列入，允许作为证据引用，保证解包后的维护者仍可找到所声明的证据及实际输出。不能只在宿主项目中存在而漏出发行包。输出哈希能发现丢失、篡改和版本错配，但不单独证明运行发生或目录在启动时为空；后两项仍由外部执行器回执与实际隔离复跑提供。
 

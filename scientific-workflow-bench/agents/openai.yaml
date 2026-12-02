@@ -1,4 +1,4 @@
 interface:
   display_name: "科学流程题自动生成"
-  short_description: "从任意自然科学问题调研生成流程题，以真实试解核验强模型科研能力区分度"
-  default_prompt: "使用 $scientific-workflow-bench，从给定自然科学问题调研论文与数据，生成并实跑流程题，保留合理多解，用独立模型比较验证科研能力区分度。"
+  short_description: "主agent调研与派工，子agent逐题实现评分和验收，并单独核验强模型区分度"
+  default_prompt: "使用 $scientific-workflow-bench，由主agent调研、设计总体草案和决定任务，每个子agent负责一道题的细化、实现、评分与实跑验收，再交回主agent复核。"

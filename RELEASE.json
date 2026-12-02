@@ -1,10 +1,22 @@
 {
-  "version": "v0.1.1",
+  "version": "v0.2.0",
   "date": "2026-12-02",
   "skill": "scientific-workflow-bench",
-  "skill_files": 43,
-  "zip_sha256": "6ce3f4cd582a783caf4751cfe42cff259a193161828bec0dec21e28babcb69ce",
-  "added_reference": {
+  "skill_files": 49,
+  "zip_sha256": "ae58bf767b339c39f8828f58f19b0a4924e25556786d1f4ddb9877fd77e2aae4",
+  "previous_release": "v0.1.1",
+  "orchestration": {
+    "lead": "research, suite draft, task dispatch, scientific scope/resource decisions, evidence review and suite release",
+    "task_owner": "one task_id/revision; detailed design, train/validation data, reference/scorer, real runs, controls, replay and per-task archive",
+    "templates": [
+      "campaign.md",
+      "task-order.md",
+      "decision-request.md",
+      "task-return.md"
+    ],
+    "case_reference": "ST01 delivery pattern derived from existing records; not rerun"
+  },
+  "retained_spatial_reference": {
     "source_name": "空间组学与组织计算生物学题目设计草案.md",
     "declared_version": "v0.2",
     "captured_date": "2026-12-02",
@@ -13,17 +25,19 @@
     "copy_sha256": "d62ceb4927d6959c64e339f4d48ed52c17a86a1415c1dbf6428e3d4e81574fe0"
   },
   "verification": {
-    "reference_body_preserved": true,
-    "source_unchanged": true,
     "local_links_checked": true,
     "zip_content_matches_manifest": true,
     "quick_validate_exit_code": 0,
+    "scripts_and_existing_project_templates_unchanged": true,
     "regression_tests_passed": 106,
     "independent_targeted_checks_passed": 4,
     "regression_tests_run_this_release": false,
-    "regression_basis": "Inherited v0.1.0 code results; scripts and templates unchanged. This release checks reference integration.",
+    "regression_basis": "Inherited v0.1.0 code results; no script or existing project-template change. This release verifies orchestration docs, a bounded synthetic metadata handoff, and packaging.",
+    "independent_document_review_findings_closed": true,
+    "bounded_synthetic_owner_handoff_checked": true,
+    "new_scientific_task_execution": false,
     "new_model_panel_performed": false,
     "scientific_validity_established_by_packaging": false
   },
-  "scope": "Adds a portable spatial-omics draft snapshot and authoring guide; inherited implementation notes are not independently revalidated."
+  "scope": "Lead-agent research and decision ownership with one full-delivery owner per task. Remote constraints and shared budgets propagate to task orders. No new science task or strong-model calibration is claimed."
 }

@@ -1,11 +1,15 @@
 ---
 name: scientific-workflow-bench
-description: Generate executable workflow benchmarks from any natural-science question through paper and data research, task-specific domain definition, drafts, implementation, scoring, and real acceptance runs. Preserve scientific decision depth and reasonable alternative solutions; calibrate hard benchmarks for differences among strong models. Not for merely solving an existing task or summarizing literature.
+description: Generate scientific workflow benchmarks with a lead agent owning research, suite drafts, delegation and decisions, and one task-owner agent delivering each runnable, scored, verified task. Works across natural sciences; preserves scientific decision depth and valid alternatives, with separate strong-model calibration. Not for merely solving an existing benchmark or summarizing literature.
 ---
 
 # 科学流程题自动生成
 
 **任意自然科学问题 → 调研论文与数据 → 自动生成本题领域说明 → 写草案 → 实现题目和评分 → 实跑验收。** 默认以区分强模型的科研能力为设计目标，但只有真实模型比较与独立确认支持时，才称区分度已验证。主流程不要求先选学科配置，不假定某种数据、平台或模型。
+
+默认按**主agent统筹＋一题一个负责子agent**组织：主agent负责调研、总体草案、派工与关键决策；单题负责人将该题细化并做到可运行、可评分、有实跑验收证据，交回主agent复核。先读[分工与逐题交接](references/orchestration.md)，使用其中的派工/决策/回报模板；[ST01交付案例](references/examples/st01-task-delivery.md)说明这种责任范围。
+
+先识别当前角色：直接承接用户套题需求的是主控；收到指定task_id和派工单的是`task_owner`，只执行本题，不重新建立全局计划或再次把本题交给另一个owner。独立审查/solver按其限定任务执行，不进入主控循环。
 
 ## 开始与路由
 
@@ -26,13 +30,14 @@ python3 "<SKILL_DIR>/scripts/check_project.py" "<OUTPUT_DIR>" --level draft
 
 ## 默认执行策略
 
-- 先完成一个题型的训练／开发验证试点，再按能力覆盖图扩批。“一组”默认指一个题型的两侧配对；多个候选只列在同一concept表中，不自动初始化多个项目。默认真实研究数据为主体；模拟/半合成控制必须标明，其标签只支持构造范围内的判断。
+- 主agent先调查并形成总体草案和任务板，再从一题的训练／开发验证闭环开始；用户指定多题时，继续逐题推进所定范围。未指定数量时默认一个题型试点；研究候选不自动全部初始化。每个owner只负责一个task_id与版本，独立题可按依赖和共享配额并行。默认真实数据为主体；模拟/半合成控制标明其支持范围。
 - 默认端到端：研究问题 → 论文与数据调查 → 本题领域说明及能力锚 → concept → 数据审计与配对 → recipe/草案 → 独立批评 → 实现 → 参考与评分 → 控制与隔离复跑 → 开发试解 → 冻结独立确认 → 归档与经验卡。确认预算或模型未定时继续前置工作，区分度保持待验证。
-- 约束确定后自动推进。不合格数据候选自动更换，默认最多连续 5 个候选，保存淘汰理由。用户已授权实跑但未给数字预算时，先按实际数据大小和可用环境选择保守的本地上限并记录；明显超出已有授权的资源或收费调用才解决具体缺项。null 不是无限预算，不因缺少一个预算数字阻止已授权的小规模工作。
+- 约束确定后自动推进。主控决定不合格数据候选的替换；owner 可按派工单预先批准的候选与来源角色选择，超出该范围先报主控。默认最多连续 5 个候选，保存淘汰理由。用户已授权实跑但未给数字预算时，主控按实际数据大小和指定执行环境记录保守上限并分配；明显超出已有授权的资源或收费调用才解决具体缺项。null 不是无限预算，不因缺少一个预算数字阻止已授权的小规模工作。
 - 模型接口和预算可用时，每版本默认 3 次新上下文试解，只作运行与评分排错；初版后最多 3 轮修订，可配置。这不是强模型标定面板。真正的比较按[强模型标定](references/strong-model-calibration.md)登记不同精确模型版本、共同预算、科研主终点、实用差异及独立确认设计；不自动启动大批收费调用。
 - 用户要求提高难度或需分析满分现象时，读[科研决策深度与多解](references/decision-difficulty.md)。让关键科研决定进入有证据支持的评分，核验真实案例是否触发其后果。全满分、全失败、仅接口差异均不能证明所需区分度；允许合理多解与有依据的暂缓。
-- 超预算先换候选；范围冻结前可明确重设计。冻结后改变输入层级、删步骤或下采样，必须新版本重新验收，不能保留“全量完成”声明。
-- 有多 agent 工具时并行做文献/数据审计、领域批评、实现和独立复核。共享冻结契约，不向独立 solver 提供私有答案或历史试解。无多 agent 工具时按角色串行。
+- 超预算由主控决定候选或预算调整；范围冻结前可明确重设计。冻结后改变输入层级、删步骤或下采样，必须新版本重新验收，不能保留“全量完成”声明。
+- 主agent用可用子agent工具派发完整单题任务；owner可用临时助手，但保留该题从设计、实现到实跑交付的责任。主控处理跨题来源、范围/评分政策和资源决策并接收验收。独立复核与solver另外分离，不向solver提供私有答案或历史试解。无多agent工具时按角色串行；本规则不自动创建用户侧新聊天。
+- 遵守用户指定执行位置；本用户指定lab-dev时，大数据下载、处理和科学实跑在核实的远程目录进行，本地仅留代码和轻量证据。主agent分配总资源与每题份额，连接或配额未核实不自动改在本机处理。
 
 ## 不变量
 
@@ -69,4 +74,4 @@ python3 "<SKILL_DIR>/scripts/check_difficulty.py" --project "<OUTPUT_DIR>" --lev
 
 交付领域覆盖、详细草案、数据与操作配对、公开题包、维护者参考/评分、环境、验收及局限。计算验收、独立来源验证、agent 标定、科学审阅、正式通过分别报告；未做保持 pending，不杜撰综合分或通过线。安装或结构检查不代表该领域已经科学验证。
 
-仅生成本地归档；对外发布、仓库操作、远程资源和收费调用不由skill扩大授权。项目经验写 authoring/experience.md，不自动改全局记忆或skill。背景见 [来源及方法映射](references/provenance.md)。
+在已授权执行位置生成归档；对外发布、仓库操作、远程资源和收费调用不由skill扩大授权。项目经验写 authoring/experience.md，不自动改全局记忆或skill。背景见 [来源及方法映射](references/provenance.md)。
