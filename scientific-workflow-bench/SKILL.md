@@ -1,6 +1,6 @@
 ---
 name: scientific-workflow-bench
-description: Generate a complete long scientific workflow benchmark first, then derive shorter workflow tasks from it. A lead agent owns research, parent design, decomposition, delegation and decisions; each task owner delivers one runnable, scored, verified task. Works across natural sciences with valid alternatives and separate strong-model calibration. Not for merely solving an existing benchmark or summarizing literature.
+description: Generate a complete long scientific workflow benchmark first, then derive shorter workflow tasks from it. A lead agent owns research, parent design, decomposition, delegation and decisions; each task owner delivers one runnable, scored, verified task. Includes executable solver-feedback-repair cycles and evidence-bound authoring experience reuse, with strict frozen-draft conformance. Works across natural sciences with valid alternatives and separate strong-model calibration. Not for merely solving an existing benchmark or summarizing literature.
 ---
 
 # 科学流程题自动生成
@@ -10,6 +10,8 @@ description: Generate a complete long scientific workflow benchmark first, then 
 默认按**主agent统筹＋一题一个负责子agent**组织：主agent负责调研、总体草案、派工与关键决策；单题负责人将该题细化并做到可运行、可评分、有实跑验收证据，交回主agent复核。先读[分工与逐题交接](references/orchestration.md)，使用其中的派工/决策/回报模板；[ST01交付案例](references/examples/st01-task-delivery.md)说明这种责任范围。
 
 先读[长题先行与短题拆分](references/long-first-decomposition.md)：主控先形成完整长题及科学依赖图，再从其子流程拆题，分别标注`long_workflow`和`short_workflow`。短题记录父版本、操作映射、分区检查点及独立评分；长题仍端到端验收。旧草案标签不改变此生成顺序。
+
+每个owner必须[严格对照冻结草案](references/draft-fidelity.md)：逐项映射科学目标、入口/范围、必考操作、父子关系和评分，绑定草案版本/hash；不能因试解反馈自行改目标。
 
 先识别当前角色：直接承接用户套题需求的是主控；收到指定task_id和派工单的是`task_owner`，只执行本题，不重新建立全局计划或再次把本题交给另一个owner。独立审查/solver按其限定任务执行，不进入主控循环。
 
@@ -35,7 +37,7 @@ python3 "<SKILL_DIR>/scripts/check_project.py" "<OUTPUT_DIR>" --level draft
 - 主agent先调查并形成完整长题草案和任务板，再冻结拆分方案，给长题及派生短题逐题派工。未指定数量时默认一个长题及其有科学意义的短题构成的题组试点；用户明确限定范围时遵守该范围，不把“题数”静默换算成题组数。每个owner只负责一个task_id与版本，满足检查点前置的题可按共享配额并行。默认真实数据为主体；模拟/半合成控制标明其支持范围。
 - 默认端到端：研究问题 → 论文与数据调查 → 本题领域说明及能力锚 → 长题concept与数据配对 → 完整长题recipe → 短题拆分及检查点契约 → 独立批评 → 各题实现 → 参考与评分 → 控制与隔离复跑 → 开发试解 → 冻结独立确认 → 归档与经验卡。确认预算或模型未定时继续前置工作，区分度保持待验证。
 - 约束确定后自动推进。主控决定不合格数据候选的替换；owner 可按派工单预先批准的候选与来源角色选择，超出该范围先报主控。默认最多连续 5 个候选，保存淘汰理由。用户已授权实跑但未给数字预算时，主控按实际数据大小和指定执行环境记录保守上限并分配；明显超出已有授权的资源或收费调用才解决具体缺项。null 不是无限预算，不因缺少一个预算数字阻止已授权的小规模工作。
-- 模型接口和预算可用时，每版本默认 3 次新上下文试解，只作运行与评分排错；初版后最多 3 轮修订，可配置。这不是强模型标定面板。真正的比较按[强模型标定](references/strong-model-calibration.md)登记不同精确模型版本、共同预算、科研主终点、实用差异及独立确认设计；不自动启动大批收费调用。
+- 模型接口和预算可用时，每版本默认 3 次新上下文试解，只作运行与评分排错；初版后最多 3 轮修订，可配置。使用[自动循环](references/cycle-contract.md)执行solver、评分、judge、受限候选修复、控制、封存提交重评、fresh solver和经验蒸馏；命令adapter可自动推进，queue模式交给主控调用新上下文agent。这不是强模型标定面板。真正的比较按[强模型标定](references/strong-model-calibration.md)登记不同精确模型版本、共同预算、科研主终点、实用差异及独立确认设计；不自动启动大批收费调用。
 - 用户要求提高难度或需分析满分现象时，读[科研决策深度与多解](references/decision-difficulty.md)。让关键科研决定进入有证据支持的评分，核验真实案例是否触发其后果。全满分、全失败、仅接口差异均不能证明所需区分度；允许合理多解与有依据的暂缓。
 - 超预算由主控决定候选或预算调整；范围冻结前可明确重设计。冻结后改变输入层级、删步骤或下采样，必须新版本重新验收，不能保留“全量完成”声明。
 - 主agent用可用子agent工具派发完整单题任务；owner可用临时助手，但保留该题从设计、实现到实跑交付的责任。主控处理跨题来源、范围/评分政策和资源决策并接收验收。独立复核与solver另外分离，不向solver提供私有答案或历史试解。无多agent工具时按角色串行；本规则不自动创建用户侧新聊天。
@@ -52,6 +54,12 @@ python3 "<SKILL_DIR>/scripts/check_project.py" "<OUTPUT_DIR>" --level draft
 - fresh replay 核对输入、代码、实际输出文件及源码交付；成功run填写output_root和output_sha256，不能只给自报文件名。exit 0 不证明交付完整。资源限制和隔离要实际探测，区分地址空间、RSS及整进程树口径；提示“不要读答案”不构成沙箱。详见 [运行证据与故障处理](references/runtime-evidence.md)。
 - 试解基础设施故障和科学错误分开。评分器修复后封存原提交重评，保留新旧版本；不冒充新作答。改题增加有意义的证据依赖，不以答错率为唯一目标。
 - 开发反馈可改下一版本；最终盲测不得用于挑题、调阈值或改答案。被查看结果的材料降为开发数据。
+
+## 执行自动闭环
+
+题目已有公共材料、评分/控制入口及已冻结草案后，主控按[循环契约](references/cycle-contract.md)填写每题cycle配置、草案对照矩阵、family绑定、角色adapter、修复文件白名单和有限预算。`run_cycle.py`保存各轮提交、score、judge、修复差异、控制、重评、经验检索及模型回执；调用超时/中断不冒充模型答错，也不自动重复未知调用。
+
+自动修复只在候选副本中落实原草案；改科学目标、范围、输入层级、阈值或长短切分时返回主控决策并先改草案版本。源题、草案、family和验收控制保持冻结。候选通过控制和试解后仍交主控接收、更新题版本及重新验收，不把循环终态当正式科学通过。长题和短题各自执行，题组顺序及数据独立性规则不变。
 
 ## 交付
 
@@ -78,4 +86,4 @@ python3 "<SKILL_DIR>/scripts/check_difficulty.py" --project "<OUTPUT_DIR>" --lev
 
 交付领域覆盖、详细草案、数据与操作配对、公开题包、维护者参考/评分、环境、验收及局限。计算验收、独立来源验证、agent 标定、科学审阅、正式通过分别报告；未做保持 pending，不杜撰综合分或通过线。安装或结构检查不代表该领域已经科学验证。
 
-在已授权执行位置生成归档；对外发布、仓库操作、远程资源和收费调用不由skill扩大授权。项目经验写 authoring/experience.md，不自动改全局记忆或skill。背景见 [来源及方法映射](references/provenance.md)。
+在已授权执行位置生成归档；对外发布、仓库操作、远程资源和收费调用不由skill扩大授权。项目经验写authoring/experience.md；自动循环将有证据的经验卡追加到明确的维护者库，后续出题阶段按关键词/能力检索并保存注入回执，见[经验库](references/experience-library.md)。经验不进入solver或最终盲测，不自动改Codex全局记忆、原草案或skill。背景见 [来源及方法映射](references/provenance.md)。

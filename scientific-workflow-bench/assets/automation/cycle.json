@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "project": "tasks/L01",
+  "task_id": "REPLACE_WITH_TASK_ID",
+  "task_version": "0.1.0",
+  "split": "train",
+  "lifecycle": "development",
+  "family": {
+    "path": "workflow-family.json",
+    "sha256": null,
+    "level": "build"
+  },
+  "draft": {
+    "path": "research/L01-draft.md",
+    "sha256": null
+  },
+  "compliance": {
+    "path": "control/L01-draft-compliance.json",
+    "sha256": null
+  },
+  "authority": {
+    "path": "control/L01-repair-authority.md",
+    "sha256": null
+  },
+  "snapshot_files": [
+    "task.json",
+    "public/instruction.md",
+    "public/input/train/data.csv",
+    "private/scorer.py",
+    "private/cycle_hooks.py",
+    "private/controls.json"
+  ],
+  "repair_allowlist": ["private/scorer.py"],
+  "budget": {
+    "max_model_calls": 6,
+    "max_revisions": 1,
+    "trials_per_round": 1,
+    "command_timeout_seconds": 180,
+    "total_wall_seconds": 1800
+  },
+  "adapters": {
+    "solver": {"mode": "queue", "model_id": "REPLACE_WITH_ACTUAL_FRESH_SOLVER"},
+    "judge": {"mode": "queue", "model_id": "REPLACE_WITH_ACTUAL_REVIEWER"},
+    "reviser": {"mode": "queue", "model_id": "REPLACE_WITH_ACTUAL_AUTHOR"},
+    "distiller": {"mode": "queue", "model_id": "REPLACE_WITH_ACTUAL_DISTILLER"}
+  },
+  "hooks": {
+    "score": {
+      "argv": ["python3", "{project}/private/cycle_hooks.py", "score", "--request", "{request}", "--response", "{response}"]
+    },
+    "validate": {
+      "argv": ["python3", "{project}/private/cycle_hooks.py", "validate", "--request", "{request}", "--response", "{response}"],
+      "locked_files": ["private/cycle_hooks.py", "private/controls.json"]
+    }
+  },
+  "experience": {
+    "library": "authoring-experience",
+    "query": "REPLACE_WITH_FAILURE_OR_DESIGN_QUESTION",
+    "tags": ["REPLACE_WITH_REUSABLE_METHOD_TAG"],
+    "limit": 5
+  },
+  "env_allowlist": [],
+  "max_submission_bytes": 33554432
+}

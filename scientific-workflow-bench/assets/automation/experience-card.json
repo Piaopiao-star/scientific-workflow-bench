@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "task_id": "",
+  "task_version": "",
+  "family_id": "",
+  "draft_sha256": null,
+  "source_scope": "development",
+  "audience": "authoring_only",
+  "status": "unverified",
+  "tags": [],
+  "findings": [{"summary": "", "evidence_ids": []}],
+  "actions": [],
+  "retest": {"performed": false, "outcome": "not_run", "evidence_ids": []},
+  "limitations": [],
+  "evidence": [{"id": "frozen-draft", "path": "", "sha256": null}]
+}

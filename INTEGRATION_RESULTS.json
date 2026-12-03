@@ -1,0 +1,361 @@
+{
+  "date": "2026-12-03",
+  "scope": "real model-assisted synthetic engineering integration, not scientific benchmark validation",
+  "cycles": [
+    {
+      "run": "live-cycle-01",
+      "split": "train",
+      "task_version": "0.1.0",
+      "status": "complete",
+      "outcome": "revision_limit",
+      "model_calls": 6,
+      "revisions": 1,
+      "draft_sha256": "79bb4023848e7290afb4d96007ed445c3cb9da4ffa41c4f6c5c0fe6971a3cb28",
+      "rounds": [
+        {
+          "round": 0,
+          "controls_passed": false,
+          "controls_passed_count": 14,
+          "controls_count": 16,
+          "new_solver_scores": [
+            100.0
+          ],
+          "rescored_frozen_scores": [],
+          "changed_files": []
+        },
+        {
+          "round": 1,
+          "controls_passed": true,
+          "controls_passed_count": 16,
+          "controls_count": 16,
+          "new_solver_scores": [
+            100.0
+          ],
+          "rescored_frozen_scores": [
+            100.0
+          ],
+          "changed_files": [
+            "private/scorer.py"
+          ]
+        }
+      ],
+      "card": {
+        "id": "exp-926720d302f423a890cc3b568ba0a2d262be3f1dd2a687b9cccb2a4c7a01e2f5",
+        "sha256": "926720d302f423a890cc3b568ba0a2d262be3f1dd2a687b9cccb2a4c7a01e2f5",
+        "status": "unverified",
+        "retest": {
+          "performed": true,
+          "outcome": "passed"
+        }
+      },
+      "retrieved_cards": 0,
+      "jobs": [
+        {
+          "role": "solver",
+          "job_id": "0001-solver-10e1863b",
+          "wall_seconds": 29.139,
+          "model_identity": "unknown",
+          "usage": [
+            {
+              "input_tokens": 17016,
+              "cached_input_tokens": 13696,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 824,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "events_sha256": "e102fec61b4a61f14de0fe702e59d2b4e10b5aaf82b99969c9d83a506b08d5b7",
+          "response_sha256": "0fd003ac6f3fa956a44e253362497db204268d354a54692faf2d333275aeeb04"
+        },
+        {
+          "role": "judge",
+          "job_id": "0002-judge-27cee2af",
+          "wall_seconds": 33.164,
+          "model_identity": "unknown",
+          "usage": [
+            {
+              "input_tokens": 27450,
+              "cached_input_tokens": 13696,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 926,
+              "reasoning_output_tokens": 67
+            }
+          ],
+          "events_sha256": "f4e341c8e963a0f98756d9b8b212c700a6764dd3ac766ca9c4a7f9b7b8fe8216",
+          "response_sha256": "69df8b628579480fd6976991e4590f633dd75b8438efb19a1f3c6a88406499a4"
+        },
+        {
+          "role": "reviser",
+          "job_id": "0003-reviser-d7d1abd1",
+          "wall_seconds": 30.563,
+          "model_identity": "unknown",
+          "usage": [
+            {
+              "input_tokens": 26368,
+              "cached_input_tokens": 13696,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 747,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "events_sha256": "b35e989d6702a11b71dc187d4ef586c7d51e192a637de701094a19a23be8b870",
+          "response_sha256": "8dd364ea7c930c3bf91a67bfeb5e0aeca20f84d700487d78d4181cfde25fc0d1"
+        },
+        {
+          "role": "solver",
+          "job_id": "0004-solver-3d5f8c92",
+          "wall_seconds": 29.539,
+          "model_identity": "unknown",
+          "usage": [
+            {
+              "input_tokens": 17964,
+              "cached_input_tokens": 13696,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 837,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "events_sha256": "92f2197fec0e853854f860169493cf73d1c50ab3a9389b75d0f81fbbd2ee44a1",
+          "response_sha256": "b0125ac35302f521e89cf4a39d87df3b5cfa7e696b345e19fb5bc483534ba8d0"
+        },
+        {
+          "role": "judge",
+          "job_id": "0005-judge-00414858",
+          "wall_seconds": 32.829,
+          "model_identity": "unknown",
+          "usage": [
+            {
+              "input_tokens": 27429,
+              "cached_input_tokens": 13696,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 917,
+              "reasoning_output_tokens": 87
+            }
+          ],
+          "events_sha256": "b986e472c8586d6a5e7c605e89aa741db96ef1dcc0b8e07a89fd089f5a0c8831",
+          "response_sha256": "924cd82d736e4e7dff127558ed80294ce88750cb76c5a3759a6a22b3e2579f28"
+        },
+        {
+          "role": "distiller",
+          "job_id": "0006-distiller-1b81ad06",
+          "wall_seconds": 38.724,
+          "model_identity": "unknown",
+          "usage": [
+            {
+              "input_tokens": 29510,
+              "cached_input_tokens": 13696,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1211,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "events_sha256": "8b953c04133a23413d85a8a77969539321bedadf3bb6ab19412d97d5a96a75f5",
+          "response_sha256": "05af65bcfbcf687de180c90e4703ca2f04f3ece13bbdbe608907b1d9852620de"
+        }
+      ],
+      "frozen_hash_checks_passed": true
+    },
+    {
+      "run": "live-cycle-02",
+      "split": "validation",
+      "task_version": "0.1.1",
+      "status": "complete",
+      "outcome": "promotion_pending",
+      "model_calls": 6,
+      "revisions": 1,
+      "draft_sha256": "79bb4023848e7290afb4d96007ed445c3cb9da4ffa41c4f6c5c0fe6971a3cb28",
+      "rounds": [
+        {
+          "round": 0,
+          "controls_passed": false,
+          "controls_passed_count": 14,
+          "controls_count": 16,
+          "new_solver_scores": [
+            100.0
+          ],
+          "rescored_frozen_scores": [],
+          "changed_files": []
+        },
+        {
+          "round": 1,
+          "controls_passed": true,
+          "controls_passed_count": 16,
+          "controls_count": 16,
+          "new_solver_scores": [
+            100.0
+          ],
+          "rescored_frozen_scores": [
+            100.0
+          ],
+          "changed_files": [
+            "private/scorer.py"
+          ]
+        }
+      ],
+      "card": {
+        "id": "exp-a240b7e2df98c27b7e87c21e749d549ff3f9b23e0758ab291bfef933dd9936f7",
+        "sha256": "a240b7e2df98c27b7e87c21e749d549ff3f9b23e0758ab291bfef933dd9936f7",
+        "status": "verified",
+        "retest": {
+          "performed": true,
+          "outcome": "passed"
+        }
+      },
+      "retrieved_cards": 1,
+      "jobs": [
+        {
+          "role": "solver",
+          "job_id": "0001-solver-f342f9df",
+          "wall_seconds": 34.567,
+          "model_identity": "unknown",
+          "usage": [
+            {
+              "input_tokens": 17014,
+              "cached_input_tokens": 13696,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 824,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "events_sha256": "93aa9663f7b7f7e282bcb55c2a49629975808027e9d53d390cd673d4d03e0148",
+          "response_sha256": "7052a15ce297433c9d705c5d458960463f614869cf0b91c278c91be63a416e0b"
+        },
+        {
+          "role": "judge",
+          "job_id": "0002-judge-d4159482",
+          "wall_seconds": 31.266,
+          "model_identity": "unknown",
+          "usage": [
+            {
+              "input_tokens": 29535,
+              "cached_input_tokens": 13696,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 838,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "events_sha256": "5bb3c57338eeef88addb32393826c45c447ebe3b235794c19eb88638078abac0",
+          "response_sha256": "b72c9c73d7559fc0c136eb66a4492b8a46fcdb87a5eed5eac7df31c895779ece"
+        },
+        {
+          "role": "reviser",
+          "job_id": "0003-reviser-356fe500",
+          "wall_seconds": 34.515,
+          "model_identity": "unknown",
+          "usage": [
+            {
+              "input_tokens": 26725,
+              "cached_input_tokens": 13696,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 993,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "events_sha256": "404ba81e47ce0afa1e545b29fcc7cfe3aefb816c14603c981da44093553b01a8",
+          "response_sha256": "9fc02a5cabde2e8433ee97a53d2083b99d8a5e7543727550cb0f84d938ad17b4"
+        },
+        {
+          "role": "solver",
+          "job_id": "0004-solver-db4daad7",
+          "wall_seconds": 28.293,
+          "model_identity": "unknown",
+          "usage": [
+            {
+              "input_tokens": 17953,
+              "cached_input_tokens": 13696,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 817,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "events_sha256": "4dd87a0f5cf97167503f30887db3505c2a5120a660baa3b5bad5c001cd6194c1",
+          "response_sha256": "a2e531d3750d05c21580a153e5ef34f07d9fc5c839d28a58df2d130328235be6"
+        },
+        {
+          "role": "judge",
+          "job_id": "0005-judge-8c35a8c8",
+          "wall_seconds": 29.866,
+          "model_identity": "unknown",
+          "usage": [
+            {
+              "input_tokens": 29911,
+              "cached_input_tokens": 13696,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 724,
+              "reasoning_output_tokens": 36
+            }
+          ],
+          "events_sha256": "87d10bcc7284cbe32e29573281ed49165e95b80618f03f260d77cca9c8eaa958",
+          "response_sha256": "b0800080de594235f30a063d44d7427f1676c3f5aaf9fbb378b37345fe874c4d"
+        },
+        {
+          "role": "distiller",
+          "job_id": "0006-distiller-c2a7a30c",
+          "wall_seconds": 34.757,
+          "model_identity": "unknown",
+          "usage": [
+            {
+              "input_tokens": 34352,
+              "cached_input_tokens": 13696,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1170,
+              "reasoning_output_tokens": 0
+            }
+          ],
+          "events_sha256": "0d906420495d426c18e597b0c0951391429b932175d16c4f2783eb48a5538a73",
+          "response_sha256": "385018dc427ea14c248035c78be94c6e3ba9b470f235c3666bbf0f69cc6ed8ef"
+        }
+      ],
+      "frozen_hash_checks_passed": true
+    }
+  ],
+  "role_model_calls": 12,
+  "separate_connectivity_probe_calls": 1,
+  "total_observed_calls_including_probe": 13,
+  "exact_backend_identity": "unknown; CLI default, codex-cli 0.171.0-alpha.13.2",
+  "experience_reuse": {
+    "0001-solver-f342f9df": {
+      "role": "solver",
+      "first_card_in_actual_prompt": false
+    },
+    "0002-judge-d4159482": {
+      "role": "judge",
+      "first_card_in_actual_prompt": true
+    },
+    "0003-reviser-356fe500": {
+      "role": "reviser",
+      "first_card_in_actual_prompt": true
+    },
+    "0004-solver-db4daad7": {
+      "role": "solver",
+      "first_card_in_actual_prompt": false
+    },
+    "0005-judge-8c35a8c8": {
+      "role": "judge",
+      "first_card_in_actual_prompt": true
+    },
+    "0006-distiller-c2a7a30c": {
+      "role": "distiller",
+      "first_card_in_actual_prompt": true
+    }
+  },
+  "final_fixture": {
+    "version": "0.1.2",
+    "long_tasks": 1,
+    "derived_short_tasks": 2,
+    "reference_runs": 6,
+    "all_reference_scores": 100,
+    "controls_passed": 50,
+    "family_build_passed": true
+  },
+  "supplementary_solver_program_executions": 4,
+  "reconciliation": "One explicit lead reconciliation consumed the already-sealed fifth judge response without repeating a model call, changing budget or overwriting original response. First run remained revision_limit.",
+  "limitations": [
+    "Synthetic cases only; train/validation labels do not establish independent experimental sources.",
+    "Only long tasks received model trials; short tasks received maintainer references and controls.",
+    "The text adapter is not an OS-level private-read sandbox. No tool events were observed.",
+    "Twelve role calls used the environment default backend; exact model identity is unknown and no strong-model panel was conducted.",
+    "The verified card denotes recorded post-repair evidence only, not scientific validity.",
+    "Nonfinite/empty controls also reject, but not every such control explicitly asserts every rubric outcome."
+  ]
+}

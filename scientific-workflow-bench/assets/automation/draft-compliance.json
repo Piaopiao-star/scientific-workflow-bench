@@ -1,0 +1,18 @@
+{
+  "task_id": "REPLACE_WITH_ASSIGNED_TASK_ID",
+  "task_version": "REPLACE_WITH_FROZEN_TASK_VERSION",
+  "draft_sha256": "REPLACE_WITH_ACTUAL_DRAFT_SHA256",
+  "status": "pending",
+  "reviewed_by": "",
+  "requirements": [
+    {
+      "id": "D1",
+      "draft_locator": "REPLACE_WITH_SECTION_AND_REQUIREMENT",
+      "requirement": "Copy the actual scientific requirement; add one row for every applicable requirement, including data scope, allowed alternatives, grading semantics and environment.",
+      "operation_ids": ["REPLACE_WITH_TASK_OPERATION_ID"],
+      "rubric_ids": ["REPLACE_WITH_RUBRIC_ID"],
+      "artifact_paths": ["public/instruction.md"],
+      "verification": "REPLACE_WITH_ACTUAL_CONTROL_OR_REVIEW_METHOD"
+    }
+  ]
+}

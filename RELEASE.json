@@ -1,15 +1,17 @@
 {
-  "version": "v0.3.0",
-  "date": "2026-12-02",
+  "version": "v0.4.0",
+  "date": "2026-12-03",
   "skill": "scientific-workflow-bench",
-  "skill_files": 54,
-  "zip_sha256": "5efcb67e678ce168332b6189d09db71dd34df3acc972f8312de39ed0350c3e5c",
-  "previous_release": "v0.2.0",
+  "skill_files": 66,
+  "zip_sha256": "8ba624dce9e3b3168cd9e7065fc910e48c7792bfe30e45890780dbb51d6df6e6",
+  "previous_release": "v0.3.0",
   "generation_order": [
     "research papers and data",
     "design one complete long workflow",
     "derive shorter scientific subworkflows",
-    "implement and validate each task independently"
+    "strictly implement the assigned frozen draft",
+    "bounded solver-scoring-judge-repair-rescore-fresh-solver loop",
+    "lead acceptance and evidence-bound authoring experience reuse"
   ],
   "orchestration": {
     "lead": "research, complete long-task design, decomposition, delegation, decisions and evidence review",
@@ -18,9 +20,10 @@
     "scoring": "report long and short tasks separately; related tasks are not independent scientific samples"
   },
   "new_interfaces": {
-    "init_project": "defaults to long_workflow; --task-kind short_workflow --parent-task binds a long parent",
-    "check_family": "campaign_root --level design|build [--json report]",
-    "legacy_projects": "remain compatible with an unclassified-task warning; not silently reclassified"
+    "run_cycle": "start, advance, submit, run, status, and narrowly scoped reconcile; command and fresh-agent queue adapters",
+    "codex_cycle_adapter": "bounded inline text/JSON role execution with real event receipts; replaceable for scientific tool workloads",
+    "experience_library": "immutable evidence-bound cards; authoring-only retrieval and actual injection receipts",
+    "draft_compliance": "lead-approved requirement matrix, immutable draft/family/input snapshots, limited implementation repair, explicit lead decisions for scientific changes"
   },
   "retained_spatial_reference": {
     "source_name": "空间组学与组织计算生物学题目设计草案.md",
@@ -32,18 +35,44 @@
   },
   "verification": {
     "regression_tests_run_this_release": true,
-    "regression_tests_passed": 135,
-    "new_family_tests_passed": 29,
-    "cli_controls_passed": 3,
-    "independent_synthetic_record_probes_passed": 8,
-    "independent_document_and_contract_review": "no remaining substantive findings",
+    "regression_tests_passed": 200,
+    "cycle_tests": 33,
+    "adapter_tests": 12,
+    "experience_tests": 20,
+    "real_model_role_calls": 12,
+    "separate_connectivity_probe_calls": 1,
+    "actual_engine_cycles": 2,
+    "first_cycle_outcome": "revision_limit; unresolved defect retained in unverified card",
+    "second_cycle_outcome": "promotion_pending; verified development card, then lead-adopted fixture 0.1.2",
+    "actual_experience_cards": 2,
+    "actual_first_card_consumed_next_cycle": true,
+    "experience_hidden_from_solvers": true,
+    "reference_runs_final_fixture": 6,
+    "controls_final_fixture_passed": 50,
+    "generated_solver_programs_separately_executed": 4,
+    "family_build_passed": true,
+    "frozen_sources_and_submissions_preserved": true,
+    "independent_code_and_evidence_review": true,
+    "quick_validate_exit_code": 0,
     "local_links_checked": true,
     "historical_draft_snapshot_unchanged": true,
-    "quick_validate_exit_code": 0,
     "zip_content_matches_manifest": true,
-    "new_scientific_task_execution": false,
+    "installed_files_match_manifest": true,
+    "new_real_world_scientific_task_execution": false,
     "new_model_panel_performed": false,
     "scientific_validity_established_by_packaging": false
   },
-  "scope": "Enforces long-first authoring and recorded decomposition boundaries. Software checks validate declared records and file bindings, not real scientific provenance, chronology, checkpoint correctness or strong-model discrimination."
+  "observed_and_repaired": [
+    "Project-relative judge evidence labels were not accepted by the runner; exact frozen-manifest aliases and non-replaying reconciliation now preserve original responses and budgets.",
+    "Binary control acceptance and total scores concealed incorrect rubric credit; per-item assertions and independent exception handling were exercised and added to authoring guidance."
+  ],
+  "model_identity": "unknown; CLI default, codex-cli 0.171.0-alpha.13.2",
+  "scope": "Executable authoring/development mechanism validated on a small synthetic long-first family. This is not scientific acceptance, independent experimental validation, strong-model discrimination, or an AutoSciBench code reproduction.",
+  "evidence_sha256": {
+    "integration_results": "2358cf461e6e16b1c6e11b5194d7abb3ac54bcc9b33dee36449e89aec116a0b8",
+    "final_tests": "fc71ff9c61226597b43ffbeac112357448e70c7fa6b2c009fa3f55e271308a7e",
+    "final_fixture_acceptance": "88c644a74b15c75a9dc78baae12e411adf4515ebab536eaad6457f54658474ca",
+    "structural_verification": "ef04fd9758e7c0f2ae1e0c2a8033456f292e81a11f474182e472cb241e65f67e",
+    "independent_actual_review": "4760cb4c620699d9731aa53b4885ebb92f14d3a4e870a2f319c284599d7b2afa"
+  }
 }
