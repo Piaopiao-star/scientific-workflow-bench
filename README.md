@@ -6,6 +6,8 @@
 
 默认由主agent调研并先设计一道完整长流程题，再从其中的科学子流程拆出短题，维护父子图、版本和检查点。每个子agent负责一个长题或短题，完成详细设计、参考解、评分器、真实运行及交付验证，再交回主agent核验。长题保持独立端到端验收，短题分别从核验后的上游检查点或声明原始入口作答；每题都有训练和独立来源验证。用户指定远程大数据环境时，该约束传递到每张派工单。
 
+Git 主分支要求每道新题交付完整的 Harbor 任务目录，并在目标环境完成格式检查与 Oracle、Nop 实跑。既有 Release 附件以各自版本为准。详见[Harbor 交付与验收](scientific-workflow-bench/references/harbor-task.md)。
+
 ## 安装与使用
 
 从 [Releases](https://github.com/Piaopiao-star/scientific-workflow-bench/releases) 下载 `scientific-workflow-bench.zip`。解压后，将整个 `scientific-workflow-bench` 文件夹放入你的 Codex skills 目录（通常为 `~/.codex/skills/`；已有同名安装时先保留备份）。入口文件是 [SKILL.md](scientific-workflow-bench/SKILL.md)。

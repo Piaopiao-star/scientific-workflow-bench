@@ -1,6 +1,6 @@
 ---
 name: scientific-workflow-bench
-description: Generate a complete long scientific workflow benchmark first, then derive shorter workflow tasks from it. A lead agent owns research, parent design, decomposition, delegation and decisions; each task owner delivers one runnable, scored, verified task. Includes executable solver-feedback-repair cycles and evidence-bound authoring experience reuse, with strict frozen-draft conformance. Works across natural sciences with valid alternatives and separate strong-model calibration. Not for merely solving an existing benchmark or summarizing literature.
+description: Generate a complete long scientific workflow benchmark first, then derive shorter workflow tasks from it. Every new task must ship in the official Harbor task format. A lead agent owns research, parent design, decomposition, delegation and decisions; each task owner delivers one runnable, scored, verified task. Includes executable solver-feedback-repair cycles and evidence-bound authoring experience reuse, with strict frozen-draft conformance. Works across natural sciences with valid alternatives and separate strong-model calibration. Not for merely solving an existing benchmark or summarizing literature.
 ---
 
 # 科学流程题自动生成
@@ -10,6 +10,8 @@ description: Generate a complete long scientific workflow benchmark first, then 
 默认按**主agent统筹＋一题一个负责子agent**组织：主agent负责调研、总体草案、派工与关键决策；单题负责人将该题细化并做到可运行、可评分、有实跑验收证据，交回主agent复核。先读[分工与逐题交接](references/orchestration.md)，使用其中的派工/决策/回报模板；[ST01交付案例](references/examples/st01-task-delivery.md)说明这种责任范围。
 
 先读[长题先行与短题拆分](references/long-first-decomposition.md)：主控先形成完整长题及科学依赖图，再从其子流程拆题，分别标注`long_workflow`和`short_workflow`。短题记录父版本、操作映射、分区检查点及独立评分；长题仍端到端验收。旧草案标签不改变此生成顺序。
+
+每道新题必须按[Harbor 任务格式与验收](references/harbor-task.md)实现并交付完整、可直接用 Harbor 加载的任务目录。立项时核对 Harbor 版本、目标后端和隔离环境，派工时写入交付契约。
 
 每个owner必须[严格对照冻结草案](references/draft-fidelity.md)：逐项映射科学目标、入口/范围、必考操作、父子关系和评分，绑定草案版本/hash；不能因试解反馈自行改目标。
 
@@ -63,6 +65,8 @@ python3 "<SKILL_DIR>/scripts/check_project.py" "<OUTPUT_DIR>" --level draft
 
 ## 交付
 
+先完成[Harbor 发行门槛](references/harbor-task.md#发行门槛)，在最终待交付目录上运行官方 lint、Oracle 和 Nop，并把日志与任务内容锁交回主控。缺项时标记 Harbor 验收未完成，保留草案或开发产物。
+
 按 [评分、验收与试解规范](references/evaluation.md) 实跑，然后检查记录一致性：
 
 ```bash
@@ -71,7 +75,7 @@ python3 "<SKILL_DIR>/scripts/check_project.py" "<OUTPUT_DIR>" --level release --
 python3 "<SKILL_DIR>/scripts/package_release.py" "<OUTPUT_DIR>" --output "<RELEASE_DIR>"
 ```
 
-release 要有两侧数据审计、参考、独立核对、控制、隔离、发行解包复跑证据。先按白名单制作临时 staging 并解包验证，写证据后再正式打包。脚本不执行科学实验，出题 agent 必须提供真实运行记录。
+上述项目检查和归档用于科研证据。最终交付还必须包含已验收的 Harbor 目录。release 要有两侧数据审计、参考、独立核对、控制、隔离、发行解包复跑证据。先按白名单制作临时 staging 并解包验证，写证据后再正式打包。脚本不执行科学实验，出题 agent 必须提供真实运行记录。
 
 题组另运行`check_family.py <CAMPAIGN_DIR> --level design`及`--level build`，核对父子绑定、图映射、切入检查点和家族暴露记录，见[题组机器契约](references/workflow-family-contract.md)。同源父子题不算新增独立科学样本，模型的仅长题、仅短题、先短后长条件分别报告。
 

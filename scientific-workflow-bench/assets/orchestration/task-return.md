@@ -29,6 +29,7 @@
 | 两侧公开输入与 instruction | <路径或清单> | <hash> | <split、输入层级、scope> | <公开包> |
 | reference / scorer及依赖 | <入口与清单> | <code/scorer hash> | <版本、适用范围> | <仅维护者> |
 | 实际输出、必要源码、日志/回执 | <项目内output_root与索引> | <output清单hash> | <run_id及split> | <仅维护者> |
+| Harbor 任务目录及验收记录 | <实际目录与目标后端> | <目录清单及版本锁> | <lint、Oracle、Nop、隔离与产物回执> | <评测方题包；agent仅接收允许材料> |
 | agent.tar.gz / maintainer.tar.gz / release-manifest.json | <实际路径；未生成写pending> | <各实际hash> | <白名单、解包复跑版本> | <最终归档> |
 | difficulty设计/协议/分析/评审 | <路径或未完成原因> | <hash> | <设计/开发/独立确认范围> | <仅维护者> |
 
